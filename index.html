@@ -3,155 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0c0b10">
 <meta name="referrer" content="no-referrer">
 <title>Mio · AI Agent 与算力基础设施</title>
 <meta name="description" content="Mio，南京大学计算机金融工程双学位实验班，2027 届。个人履历与研究，涵盖 FieldQuantum GPU 调度平台、金融多智能体系统和 T2AV-Compass。">
 <style>
-:root{
-  --ink:#1c1c1c;--paper:#f9f8f6;--graphite:#6b7280;--mauve:#816d70;
-  --line:rgba(28,28,28,.13);--text:rgba(28,28,28,.82);--note:rgba(28,28,28,.65);
-  --song:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
-  --serif:Baskerville,"Times New Roman",Georgia,var(--song);
-  --sans:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
-  --gap:clamp(64px,8vw,112px);--gutter:clamp(24px,6vw,88px);
-  --ease:cubic-bezier(.16,1,.3,1)
-}
 *{box-sizing:border-box}
-html{background:var(--paper);color:var(--ink);scroll-padding-top:24px}
-body{font:400 16px/1.7 var(--sans);margin:0;-webkit-font-smoothing:antialiased}
-a,button,summary{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-a{text-decoration:none}
-button{border:0;background:none;font:inherit;border-radius:0;padding:0}
-:focus-visible{outline:2px solid currentColor;outline-offset:5px}
-::selection{color:var(--paper);background:var(--mauve)}
-h1,h2,h3,p,dl,dd,ul,figure{margin:0}
-h1,h2,h3,.company{font-family:var(--serif);font-weight:400;line-height:1.15;letter-spacing:-.02em}
-p,dd{color:var(--text);text-wrap:pretty;line-break:strict}
-.serif,time,.measure{font-family:var(--serif);font-variant-numeric:lining-nums}
-a,button,.measure{white-space:nowrap}
-.wrap{max-width:1200px;margin-inline:auto;width:calc(100% - var(--gutter)*2)}
-.skip{position:absolute;top:-100px;left:12px;background:var(--paper);padding:10px;z-index:2}
-.skip:focus{top:12px}
-.link{position:relative;display:inline-block;line-height:1.45}
-.link:after{position:absolute;content:"";left:0;bottom:-3px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
-@media(hover:hover){
-  .link:hover:after{transform:scaleX(1);transform-origin:left}
-  details:hover{border-color:rgba(28,28,28,.4)}
-  .print:hover{background:transparent;color:var(--ink)}
-  summary:hover .hint{color:var(--ink)}
+body,h1,h2,h3,p,dl,dd,figure{margin:0}
+button{font:inherit;background:none;border:0;padding:0;color:inherit}
+a{text-decoration:none;color:inherit}
+button,a,summary{cursor:pointer}
+[hidden],details[open] .closed,details:not([open]) .opened{display:none!important}
+@media screen{
+:root{
+  color-scheme:dark;--paper:#0c0b10;--panel:#141319;--text:#ececf2;--note:#a9a8b6;
+  --focus:#c9c8d4;--line:rgba(255,255,255,.105);--ink:#16151c;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --gutter:clamp(40px,7vw,120px);--gap:64px;
 }
-header,.nav,.actions,.heading,.contact,.identity,footer .wrap,.outgoing{display:flex;align-items:center}
-header{justify-content:space-between;padding-block:26px;border-bottom:1px solid var(--ink)}
-.wordmark{font:400 31px/1 var(--serif);letter-spacing:-.04em}
-.wordmark i{font-weight:400}
-.nav{gap:clamp(24px,3.2vw,48px);font-size:14px;letter-spacing:.09em}
-.nav .current{color:var(--mauve)}
-.print{padding:14px 25px 14px 27px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:13px;letter-spacing:.14em;line-height:1.25;transition:background .2s,color .2s}
-.print:focus-visible{outline-color:var(--ink)}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;column-gap:6%;align-items:center;padding-block:clamp(80px,8vw,112px) clamp(100px,10vw,144px)}
-.kicker{display:flex;align-items:center;font:500 12px/1.4 var(--sans);color:var(--note);letter-spacing:.18em;text-transform:uppercase;gap:12px}
-.kicker:before{content:"";width:24px;height:1px;background:var(--ink)}
-h1{font:400 clamp(102px,10.1vw,144px)/1.08 var(--serif);letter-spacing:-.045em;margin:25px 0 15px -.045em}
-.subtitle{font:italic 400 clamp(30px,3.15vw,46px)/1.15 var(--serif);letter-spacing:-.036em;color:var(--ink)}
-.intro{max-width:30em;align-self:center;padding-top:32px}
-.intro p{text-wrap:balance;line-height:2.05;font-size:16px;letter-spacing:.018em}
-.contact{gap:22px;margin-top:29px;flex-wrap:wrap;position:relative}
-.email{font:400 23px/1.45 var(--serif);letter-spacing:-.018em;border-bottom:1px solid currentColor}
-.copy{color:var(--note);font-size:13px;letter-spacing:.09em;min-height:40px}
+html{background:var(--paper);scroll-padding-top:22px}
+body{color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--focus);color:var(--ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:5px}
+.wrap{max-width:1224px;margin:auto;width:calc(100% - 2 * var(--gutter))}
+.skip{position:absolute;top:-100px;left:12px;padding:12px;background:var(--panel);z-index:3}
+.skip:focus{top:12px}
+header,.wordmark,.nav,.print,.heading,.identity,.contact,.email,.copy,.kicker,.outgoing,.switch,figcaption,.hint,.period,footer .wrap{display:flex;align-items:center}
+header,.heading,footer .wrap,figcaption{justify-content:space-between}
+header{min-height:80px;border-bottom:1px solid var(--line)}
+.wordmark{font-size:26px;letter-spacing:-.04em;font-weight:800;gap:11px}
+.nav{gap:clamp(24px,3.25vw,48px);font-size:14px;color:var(--note);font-weight:500}
+.nav a,.toggle-all,.copy,.outgoing a{line-height:44px}
+.link,.copy,.email,.hint,.specimen{transition:color .18s,border-color .18s,background-color .18s}
+.link:hover,.nav .current,.copy:hover,summary:hover .hint,details[open] .hint,.specimen:hover .switch,footer a:hover{color:var(--text)}
+.foil{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(162deg,#b4b3bf,#e9e8f0 30%,#bdbcc8 52%,#ecebf2 78%,#b6b5c1);color:var(--ink)}
+.foil canvas,.foil:before{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.foil canvas{display:block}
+.foil:before{content:"";background:radial-gradient(circle 150px at var(--x,55%) var(--y,25%),#ffffffe0,transparent),var(--spectrum,none);mix-blend-mode:overlay}
+[data-foil="webgl"] .foil:before{display:none}
+.crest,.flare{display:inline-block;width:32px;height:32px;clip-path:polygon(50% 0%,56% 29%,75% 6.7%,65% 35%,93.3% 25%,71% 44%,100% 50%,71% 56%,93.3% 75%,65% 65%,75% 93.3%,56% 71%,50% 100%,44% 71%,25% 93.3%,35% 65%,6.7% 75%,29% 56%,0 50%,29% 44%,6.7% 25%,35% 35%,25% 6.7%,44% 29%)}
+.print,.pass{border-radius:12px;box-shadow:inset 0 1px 0 #fff9,0 3px 7px #0004}
+.print{font-size:14px;font-weight:600;min-height:44px;padding:0 22px;gap:9px}
+.print svg,.email svg,.copy svg{width:17px;height:17px;flex:none}
+.hero{display:grid;grid-template-columns: .98fr 1.1fr;column-gap:6%;row-gap:22px;align-items:center;padding:clamp(50px,5.6vw,80px) 0}
+.hero>div:first-child{align-self:end}
+.kicker,h2 i,figcaption,.period,footer small{font:500 12px/1.4 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--note)}
+.kicker{gap:11px;letter-spacing:.12em}
+.kicker span{opacity:.55}
+.kicker svg{width:16px;height:16px}
+h1{font:800 clamp(82px,8.25vw,116px)/1.04 var(--sans);letter-spacing:-.047em;margin:17px 0 12px -.057em}
+.flare{width:.36em;height:.36em;vertical-align:top;margin:.13em 0 0 .18em;clip-path:polygon(50% 0,55% 21%,61% 34%,66% 39%,79% 45%,100% 50%,79% 55%,66% 61%,61% 66%,55% 79%,50% 100%,45% 79%,39% 66%,34% 61%,21% 55%,0 50%,21% 45%,34% 39%,39% 34%,45% 21%)}
+.subtitle{font-size:clamp(22px,2.06vw,30px);font-weight:600;letter-spacing:-.035em;line-height:1.22}
+.intro{align-self:start;max-width:30em}
+.intro p{font-size:16px;color:var(--note);line-height:1.9;text-wrap:pretty}
+.contact{position:relative;gap:18px;margin-top:24px;flex-wrap:wrap}
+.email,.copy{font-size:14px;gap:9px}
+.email{font:500 14px/1.4 var(--mono);padding:12px 16px;min-height:44px;border:1px solid #ffffff29;border-radius:12px;background:var(--panel)}
+.email:hover{border-color:#ffffff66}
+.copy,.toggle-all{color:var(--note)}
+.copy svg{width:15px}.toggle-all{font-size:14px}
 #feedback{position:absolute;top:calc(100% + 5px);left:0;font-size:13px;color:var(--note)}
-.panel{margin-bottom:var(--gap)}
-.heading{justify-content:space-between;margin-bottom:29px;gap:14px}
-h2{font-size:clamp(32px,3.05vw,44px);display:flex;align-items:baseline;gap:20px}
-h2 i{color:var(--note);font:italic 400 .63em/1 var(--serif);letter-spacing:-.02em}
-.toggle-all{font-size:13px;letter-spacing:.1em;padding-block:6px}
-details,.bio{border-top:1px solid var(--line);transition:border-color .5s}
-details:last-child,.bio{border-bottom:1px solid var(--line)}
-summary{display:grid;grid-template-columns:23% minmax(0,1fr) 88px;gap:24px;align-items:start;padding:35px 0 37px;list-style:none}
+.specimen{grid-row:1/3;grid-column:2;padding:19px 19px 0;border:1px solid #ffffff21;border-radius:24px;background:var(--panel);box-shadow:0 24px 48px -28px #000e;min-width:0}
+.pass{display:block;width:100%;aspect-ratio:1.8;touch-action:manipulation}
+.plate{display:block;width:100%;height:100%;position:absolute;inset:0}
+figcaption{padding:0 3px;min-height:52px;letter-spacing:.06em}
+.switch{cursor:pointer;display:flex;gap:8px;letter-spacing:.04em}
+.specimen:hover,details:hover{border-color:#ffffff38}
+.panel{border-top:1px solid var(--line);padding-top:40px;margin-bottom:var(--gap)}
+.heading{gap:16px;margin-bottom:22px}
+h2{font-size:30px;font-weight:700;line-height:1.25;letter-spacing:-.025em;display:flex;align-items:baseline;gap:17px}
+h2 i{letter-spacing:.19em}
+details,.bio{--pad:28px;background:var(--panel);border:1px solid var(--line);border-radius:20px;transition:border-color .18s}
+details+details{margin-top:16px}
+summary{display:grid;grid-template-columns:52px minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:center;gap:10px 24px;padding:var(--pad);list-style:none;border-radius:inherit}
 summary::-webkit-details-marker{display:none}
 summary::marker{content:""}
-.period{display:flex;align-items:center;gap:12px;padding-top:8px;font:400 18px/1.4 var(--serif);color:var(--note);white-space:nowrap;font-variant-numeric:lining-nums}
-.period .now{font:400 14px/1.6 var(--song)}
-.period span:first-of-type{width:23px;height:1px;background:currentColor}
-.identity{column-gap:20px;row-gap:5px;align-items:baseline;flex-wrap:wrap}
-h3,.company{font-size:clamp(29px,2.7vw,38px)}
-.role{font-size:14px;letter-spacing:.035em;color:var(--note)}
-.dek{display:block;text-wrap:balance;color:var(--text);margin-top:13px;max-width:35em;line-height:1.95;font-size:16px}
-.unit{white-space:nowrap}.measure{color:var(--ink);font-size:1.23em;line-height:1;white-space:nowrap}
-.hint{display:flex;align-items:center;justify-content:flex-end;gap:14px;font-size:13px;color:var(--note);letter-spacing:.07em;margin-top:9px;transition:color .25s}
-.hint .sign{font:400 22px/1 var(--serif);color:var(--ink)}
-details[open] .closed,details:not([open]) .opened{display:none}
-details[open] .hint{color:var(--mauve)}
-details[open] summary{padding-bottom:23px}
-.more{margin-left:calc(23% + 24px);padding:0 0 44px;max-width:36em}
-.more p{font-size:15px;line-height:1.95;margin-bottom:16px}
-.more b{font-weight:500;color:var(--ink);margin-right:.7em}
-.outgoing{gap:32px;flex-wrap:wrap;padding-top:6px}
-.outgoing .link{font-size:14px;letter-spacing:.04em;border-bottom:1px solid var(--line);padding-bottom:3px}
-.outgoing .link:after{bottom:-1px}
-.outgoing .link:before{content:"↗";font:16px var(--serif);float:right;margin-left:10px}
-.bio{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-block:39px 48px}
-.bio h3{margin:18px 0 12px;font-size:29px}
-.bio p{font-size:15px;line-height:1.95}
-.bio .awards{margin-top:12px;color:var(--note);font-size:14px}
-.bio dl{margin-top:20px}
-.bio dl div{display:grid;grid-template-columns:108px 1fr;gap:10px;margin-top:10px;font-size:14px;line-height:1.75}
-.bio dt{font-weight:500}.bio dd{color:var(--note)}
-footer{background:var(--ink);color:var(--paper)}
-footer .wrap{justify-content:space-between;gap:24px;padding-block:52px}
-footer small{font:400 16px var(--serif)}
-footer a{font-size:14px;letter-spacing:.06em}
-footer .mail{font:400 22px var(--serif);letter-spacing:-.01em}
-[hidden]{display:none!important}
-@media(max-width:1000px){
-  .hero{grid-template-columns:1fr 1fr;column-gap:5%}
-  .intro{padding-top:12px}
-  summary{grid-template-columns:21% minmax(0,1fr) 68px;gap:16px}
-  .more{margin-left:calc(21% + 16px);margin-right:48px}
-  .period{font-size:16px;gap:7px}
-  .bio{gap:35px}.bio dl div{display:block}
+.mark{width:52px;height:52px;display:grid;place-items:center;align-self:start;grid-row:1/3;background:linear-gradient(145deg,#ffffff0e,#ffffff03);border:1px solid #ffffff21;border-radius:14px;color:#d9d9e4}
+.mark svg{width:26px;height:26px}
+.period{grid-column:3;grid-row:1;justify-content:end;letter-spacing:.035em;gap:9px;font-size:13px}
+.period span:first-of-type{height:1px;width:16px;background:currentColor}
+.summary-main{grid-column:2;grid-row:1/3}
+.identity{gap:6px 18px;flex-wrap:wrap;align-items:baseline}
+.company,h3{font-size:24px;line-height:1.28;letter-spacing:-.025em;font-weight:650}
+.role,.dek,.hint,.more p,.bio p,.bio dd{color:var(--note)}
+.role{font-size:14px}
+.dek{margin-top:10px;display:block;line-height:1.8;font-size:15px;max-width:44em;text-wrap:pretty}
+.measure{color:var(--text);font:600 15px var(--mono)}
+.unit{white-space:nowrap}
+.hint{grid-column:3;grid-row:2;justify-content:end;gap:9px;font-size:13px;align-self:end}
+.sign{font:400 21px/1 var(--mono)}
+.more{margin:0 16% 0 calc(var(--pad) + 76px);max-width:42em;border-top:1px solid var(--line);padding:22px 0 26px}
+.more p{line-height:1.85;font-size:15px;text-wrap:pretty}
+.more p+p{margin-top:16px}
+.more b{color:var(--text);font-weight:600;margin-right:.75em}
+.outgoing{gap:28px;margin-top:12px}
+.outgoing .link{font-size:14px;color:var(--focus)}
+.outgoing .link:after{content:" ↗"}
+.outgoing .link:hover{text-decoration:underline;text-underline-offset:5px}
+.bio{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:32px}
+.bio h3{margin:18px 0 10px}
+.bio p{font-size:15px;line-height:1.85;text-wrap:pretty}
+.bio .awards{margin-top:12px;font-size:14px}
+.bio dl{margin-top:18px}
+.bio dl div{display:grid;grid-template-columns:95px 1fr;gap:8px;margin-top:9px;font-size:14px}
+.bio dt{font-weight:500}
+footer .wrap{border-top:1px solid var(--line);padding-block:32px;gap:20px;color:var(--note);font-size:14px}
+footer .mail{font:14px var(--mono)}
+@media(max-width:1060px){
+  .hero{column-gap:4%;grid-template-columns:1fr 1fr}
+  .intro p{font-size:15px}.specimen{padding:14px 14px 0}figcaption{min-height:46px}
+  .bio{gap:32px}.bio dl div{display:block}
+  .contact{gap:12px}.email{padding:12px;font-size:13px}
 }
 @media(max-width:800px){
-  :root{--gutter:32px;--gap:80px}
-  .nav{gap:24px}.wordmark{font-size:28px}.print{padding:12px 17px}
-  .hero{grid-template-columns:1fr;gap:33px;padding-block:66px 86px}
-  .intro{max-width:34em;padding-top:0}.intro p{line-height:1.9}
-  h1{font-size:100px;margin-block:24px 12px}.subtitle{font-size:37px}
-  .contact{margin-top:13px}
-  summary{grid-template-columns:minmax(0,1fr) auto;gap:14px;padding-block:30px 34px}
-  .period{grid-column:1;grid-row:1;padding:0;font-size:17px}
-  .hint{grid-column:2;grid-row:1;margin:0}.summary-main{grid-column:1/-1}
-  .identity{gap:5px 18px}.more{margin:0}
-  .bio{grid-template-columns:1fr;gap:32px}
-  .bio dl div{display:grid}
+  :root{--gutter:32px;--gap:48px}
+  .hero{grid-template-columns:1fr;gap:18px;padding-block:44px}
+  .intro{max-width:36em}
+  .specimen{grid-column:1;grid-row:3;width:100%;margin-top:16px;max-width:560px}
+  .contact{margin-top:16px}
+  .panel{padding-top:32px}
+  details,.bio{--pad:22px}
+  summary{grid-template-columns:44px minmax(0,1fr) auto;column-gap:16px}
+  .mark{width:44px;height:44px;grid-row:1/2;border-radius:12px}.mark svg{width:22px}
+  .summary-main{display:contents}
+  .identity{grid-column:2/-1;grid-row:1}.company{font-size:22px}
+  .dek{grid-column:1/-1;grid-row:2;margin-top:3px}
+  .period{grid-column:1/3;grid-row:3;justify-content:start}.hint{grid-row:3}
+  .more{margin:0 var(--pad)}.bio{grid-template-columns:1fr;gap:32px}.bio dl div{display:grid}
 }
 @media(max-width:600px){
-  :root{--gutter:24px;--gap:72px}
-  header{display:grid;grid-template-columns:1fr auto;row-gap:18px;padding-block:18px 14px}
-  .nav{display:contents}.nav .print{grid-column:2;grid-row:1;justify-self:end}
-  .nav a{grid-row:2;font-size:13px;letter-spacing:.07em;padding:4px 0}
+  :root{--gutter:24px}
+  header{display:grid;grid-template-columns:1fr auto;padding-block:16px 2px;row-gap:6px}
+  .nav{display:contents}.nav .print{grid-column:2;grid-row:1;justify-self:end;padding-inline:16px}
+  .nav a{grid-row:2;font-size:13px}
   .nav a:nth-child(1){grid-column:1;justify-self:start}
   .nav a:nth-child(2){grid-column:1/-1;justify-self:center}
   .nav a:nth-child(3){grid-column:2;justify-self:end}
-  .wordmark{justify-self:start;font-size:28px}.print{font-size:12px}
-  .hero{gap:25px;padding-block:54px 71px}
-  h1{font-size:clamp(78px,22vw,106px);margin:18px 0 10px -.03em}
-  .subtitle{font-size:clamp(24px,7.4vw,36px)}
-  .intro p,.dek{font-size:15px;line-height:1.9}.email{font-size:21px}
-  .kicker{font-size:11px;letter-spacing:.15em}.contact{gap:18px 14px}
-  h2{font-size:29px;gap:12px}h2 i{font-size:18px}
-  .heading{margin-bottom:22px}.toggle-all{font-size:12px}
-  .period{font-size:16px}.bio{padding-block:28px 36px}
-  .bio dl div{grid-template-columns:1fr;gap:1px}.bio h3{font-size:26px}
-  .dek{margin-top:11px}.hint{gap:10px}
-  footer .wrap{display:grid;grid-template-columns:1fr auto;gap:14px;padding-block:42px}
+  .wordmark{justify-self:start;font-size:24px}
+  .hero{gap:17px;padding-block:36px 42px}
+  .kicker{font-size:11px;letter-spacing:.075em;gap:8px}
+  h1{font-size:76px;margin-block:15px 10px}
+  .subtitle{font-size:clamp(19px,5.6vw,25px)}
+  .contact{gap:12px}.email{padding-inline:10px;font-size:12px;gap:6px}.copy{font-size:13px;gap:5px}
+  .specimen{padding:10px 10px 0;border-radius:18px;margin-top:15px}
+  .pass{border-radius:10px}figcaption{font-size:11px;min-height:41px}
+  .heading{gap:8px;margin-bottom:16px}
+  h2{font-size:23px;gap:12px}h2 i{font-size:11px;letter-spacing:.12em}
+  .toggle-all{font-size:13px}details,.bio{--pad:18px;border-radius:16px}
+  .company{font-size:21px}.role{font-size:13px}.identity{display:grid;gap:3px}
+  .mark{margin-top:2px}
+  .period,.hint{font-size:12px}
+  .bio{padding:22px;gap:28px}.bio h3{font-size:21px}
+  .bio dl div{display:block}
+  footer .wrap{display:grid;grid-template-columns:1fr auto;gap:14px}
   footer .mail{grid-row:1;grid-column:1/-1;justify-self:start}
-  footer small{font-size:15px}
 }
-@media(max-width:370px){.heading h2 i{display:none}.email{font-size:19px}.contact{gap:9px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+@media(max-width:374px){.email svg,.copy svg{display:none}.contact{gap:9px}h2 i{display:none}.period{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+}
 @page{size:A4;margin:12mm 15mm}
 @media print{
+  .specimen,.flare,.contact svg,.crest,.mark,.graphic,.foil canvas{display:none!important}
+  .intro{display:contents}.hero .contact{display:flex}.heading,.identity,.period{display:flex;align-items:baseline}
+  .email{color:#1c1c1c}.summary-main,.dek{display:block}.hero .intro .contact{margin-left:auto}
+  body{font-family:Arial,"PingFang SC",sans-serif}.subtitle{font-family:Georgia,serif;font-style:italic}
+  .more b{margin-right:.7em}.period,.identity{align-items:center}.role{font-weight:400}h1,h2,h3,.company{font-weight:600}
+  summary{list-style:none}summary::-webkit-details-marker{display:none}
+
   :root{--ink:#1c1c1c;--paper:white;--text:var(--ink);--note:#494949;--line:#b6b6b6}
   html,body{background:white;font-size:10.5pt;line-height:1.5}
   .wrap{width:100%;max-width:none}
@@ -186,29 +206,52 @@ footer .mail{font:400 22px var(--serif);letter-spacing:-.01em}
 <body id="top">
 <a class="skip" href="#experience">跳到实习经历</a>
 <header class="wrap">
-  <a class="wordmark" href="#top" lang="en"><i>Mio</i></a>
+  <a class="wordmark" href="#top" lang="en"><span class="crest foil" aria-hidden="true"></span>Mio</a>
   <nav class="nav" aria-label="页面导航">
     <a href="#experience" class="link">实习经历</a>
     <a href="#research" class="link">科研成果</a>
     <a href="#about" class="link">关于我</a>
-    <button type="button" class="print" hidden>打印简历</button>
+    <button type="button" class="foil print" hidden><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17.5 11h.5"/></svg><span>打印简历</span></button>
   </nav>
 </header>
 <main class="wrap">
   <section class="hero" aria-labelledby="name">
     <div>
-      <div class="kicker" lang="en">Nanjing, China &nbsp;/&nbsp; Class of 2027</div>
-      <h1 id="name" lang="en">Mio</h1>
+      <div class="kicker" lang="en"><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg>Nanjing, China <span>/</span> Class of 2027</div>
+      <h1 id="name" lang="en">Mio<span class="flare foil" aria-hidden="true"></span></h1>
       <p class="subtitle" lang="en">AI Agents &amp; Infrastructure</p>
     </div>
     <div class="intro">
-      <p>我在南京大学攻读计算机金融工程双学位，专注于智能体工具与算力调度。在 FieldQuantum，我为科研人员和 AI Agent 独立搭建并上线了 GPU 调度平台。</p>
+      <p>我在南京大学攻读计算机金融工程双学位，专注于智能体工具与算力调度。在 FieldQuantum，我独立搭建并上线了面向科研团队和 AI Agent 的 GPU 调度平台。</p>
       <div class="contact">
-        <a class="email" href="mailto:3321788767@qq.com">3321788767@qq.com</a>
-        <button type="button" class="copy link" hidden>复制邮箱</button>
+        <a class="email" href="mailto:3321788767@qq.com"><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg>3321788767@qq.com</a>
+        <button type="button" class="copy" hidden><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h12v13H8zM4 16H3V3h12v1"/></svg>复制邮箱</button>
         <span id="feedback" role="status" aria-live="polite"></span>
       </div>
     </div>
+    <figure class="specimen">
+      <button type="button" class="pass foil" aria-label="切换名片箔面" aria-describedby="material">
+        <svg class="plate" aria-hidden="true" viewBox="0 0 720 400" fill="currentColor">
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M29 42V29H42M678 29h13v13M691 358v13h-13M42 371H29v-13"/>
+            <path d="M30 196v8m-4-4h8m656-4v8m-4-4h8"/>
+          </g>
+          <g class="engraving" fill="none" stroke="currentColor" stroke-width="1.22"></g>
+          <g transform="translate(55 58)" class="emblem"></g>
+          <g font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="600" letter-spacing="2">
+            <text x="89" y="63">NJU / 2027</text>
+            <text x="666" y="63" text-anchor="end" id="serial">N° 01</text>
+            <text x="49" y="346" letter-spacing="2.6">AI INFRASTRUCTURE</text>
+          </g>
+          <text x="43" y="312" font-family="Arial, sans-serif" font-weight="bold" font-size="93" letter-spacing="-7">Mio</text>
+          <path id="bars" transform="translate(566 316)"/>
+        </svg>
+      </button>
+      <figcaption>
+        <span id="material" aria-live="polite">01 / 03　交叉光栅</span>
+        <span class="switch" aria-hidden="true">切换箔面 <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h13l-3-3M17 14H4l3 3"/></svg></span>
+      </figcaption>
+    </figure>
   </section>
 
   <section class="panel" id="experience" aria-labelledby="work-title">
@@ -217,7 +260,7 @@ footer .mail{font:400 22px var(--serif);letter-spacing:-.01em}
       <button type="button" class="toggle-all link" aria-controls="fieldquantum transwarp" hidden>展开全部</button>
     </div>
     <details id="fieldquantum">
-      <summary>
+      <summary><span aria-hidden="true" class="mark"><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6zM10 10h4v4h-4zM9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></svg></span>
         <span class="period"><time datetime="2026-10">2026.10</time><span aria-label="至"></span><span class="now">至今</span></span>
         <span class="summary-main">
           <span class="identity"><span role="heading" aria-level="3" class="company" lang="en">FieldQuantum</span><span class="role">GPU 调度平台研发</span></span>
@@ -235,7 +278,7 @@ footer .mail{font:400 22px var(--serif);letter-spacing:-.01em}
       </div>
     </details>
     <details id="transwarp">
-      <summary>
+      <summary><span aria-hidden="true" class="mark"><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span>
         <span class="period"><time datetime="2026-04">2026.04</time><span aria-label="至"></span><time datetime="2026-06">2026.06</time></span>
         <span class="summary-main">
           <span class="identity"><span role="heading" aria-level="3" class="company">星环科技</span><span class="role">FinAgents-RCA 金融多智能体平台研发</span></span>
@@ -254,7 +297,7 @@ footer .mail{font:400 22px var(--serif);letter-spacing:-.01em}
   <section class="panel" id="research" aria-labelledby="research-title">
     <div class="heading"><h2 id="research-title">科研成果 <i lang="en">Research</i></h2></div>
     <details id="t2av">
-      <summary>
+      <summary><span aria-hidden="true" class="mark"><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11v2m4-7v12m4-15v18m4-13v8m4-11v14m4-9v4"/></svg></span>
         <span class="period"><time datetime="2025-11">2025.11</time><span aria-label="至"></span><time datetime="2026-07">2026.07</time></span>
         <span class="summary-main">
           <span class="identity"><span role="heading" aria-level="3" class="company" lang="en">T2AV-Compass</span><span class="role">ICML 2026 · 共同作者</span></span>
@@ -358,6 +401,272 @@ footer .mail{font:400 22px var(--serif);letter-spacing:-.01em}
   window.addEventListener('hashchange',anchor);
   anchor();
 })();
+</script>
+<script>
+(()=>{
+  const pass=document.querySelector('.pass'),plate=pass.querySelector('.engraving');
+  const names=['交叉光栅','同心星芒','碎钻晶面'];
+  const TAU=2*Math.PI,{sin,cos,round}=Math;
+  const period=1500,depth=300;
+  let mode=0;
+  // Ink is independent of illumination. Generate the fine engraved contours only on change.
+  function engrave(){
+    const paths=[];
+    const N=[128,144,94][mode];
+    for(let i=0;i<N;i++){
+      const t=TAU*i/N;
+      let d='';
+      for(let j=0;j<=116;j++){
+        const v=TAU*j/116;
+        let x,y;
+        if(mode===0){
+          const r=112+47*cos(3*t+.8),a=t+.46*sin(3*t+.8);
+          const u=72*cos(v),w=37*sin(v),b=t*2+.38;
+          x=r*cos(a)+u*cos(b)-w*sin(b);
+          y=r*sin(a)+u*sin(b)+w*cos(b);
+        }else if(mode===1){
+          const r=122+54*cos(5*t+.65*cos(v))+33*cos(v);
+          x=r*cos(t+.38*sin(v));y=r*sin(t+.38*sin(v));
+        }else{
+          const r=(140+56*cos(2*v+t))*(1-.09*cos(3*v));
+          x=r*cos(v+.48*sin(t));y=r*sin(v+.48*sin(t));
+        }
+        d+=(j?'L':'M')+(413+1.01*x-.36*y).toFixed(1)+' '+(196+.69*y+.15*x).toFixed(1);
+      }
+      paths.push('<path d="'+d+'Z"/>');
+    }
+    plate.innerHTML=paths.join('');
+    const n='0'+(mode+1);
+    document.querySelector('#serial').textContent='N° '+n;
+    document.querySelector('#material').textContent=n+' / 03　'+names[mode];
+  }
+  engrave();
+  document.querySelector('.emblem').innerHTML=Array.from({length:12},(_,i)=>'<path transform="rotate('+i*30+')" d="M-2.6 0 0-18 2.6 0Z"/>').join('');
+  let bar='',offset=0;
+  for(let i=0;offset<98;i++){
+    const w=[2,1,3,1,2,4,1,2,1,1,3][i%11];
+    bar+='M'+offset+' 0h'+w+'v30h-'+w+'Z';offset+=w+(i%3===1?3:2);
+  }
+  document.querySelector('#bars').setAttribute('d',bar);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const surfaces=Array.from(document.querySelectorAll('.foil'),el=>{
+    const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');
+    el.prepend(canvas);
+    return {el,canvas,ctx:canvas.getContext('2d'),kind:el===pass?0:el.matches('.print')?1:2,bend:0,v:0,held:false};
+  });
+  const surface=surfaces.find(s=>s.kind===0);
+  const sheet=document.createElement('canvas');
+  let gl,program,uniform;
+  const vertex=`#version 300 es
+    void main(){
+      vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+      gl_Position=vec4(p*2.-1.,0.,1.);
+    }`;
+  const fragment=`#version 300 es
+    precision highp float;
+    uniform vec2 size, light, resolution;
+    uniform float tilt, spacing, heightZ;
+    uniform int kind, material;
+    out vec4 color;
+    float hash(vec2 p){
+      vec3 h=fract(p.xyx*vec3(.1031,.103,.0973));
+      h+=dot(h,h.yzx+33.33);
+      return fract((h.x+h.y)*h.z);
+    }
+    vec3 spectrum(float nm){
+      vec3 x=(nm-vec3(620.,535.,455.))/vec3(42.,35.,32.);
+      vec3 rgb=exp(-x*x);
+      rgb.r+=.53*exp(-pow(abs(nm-408.)/28.,2.));
+      return rgb*smoothstep(380.,415.,nm)*(1.-smoothstep(635.,719.,nm));
+    }
+    vec3 orders(vec3 h,vec3 k){
+      float w=spacing*abs(dot(h,k));
+      return spectrum(w)+.5*spectrum(w/2.)+.3*spectrum(w/3.);
+    }
+    vec3 overlay(vec3 base,vec3 lightColor){
+      return mix(2.*base*lightColor,1.-2.*(1.-base)*(1.-lightColor),step(.5,base));
+    }
+    void main(){
+      vec2 uv=vec2(gl_FragCoord.x/resolution.x,1.-gl_FragCoord.y/resolution.y);
+      vec2 xy=uv*size, q=uv-.5;
+      vec2 v=vec2(q.x*1.8,q.y);
+      vec2 dl=light-xy;
+      vec3 L=normalize(vec3(dl,heightZ));
+      vec3 H=normalize(L+vec3(0,0,1));
+      float angle=.46+.05*sin(v.y*6.-v.x*1.75);
+      float stripe=uv.y*1.23+.33*uv.x;
+      float a=atan(v.y,v.x);
+      float tex=hash(floor(gl_FragCoord.xy));
+      if(material==1){
+        angle=a+1.57;
+        stripe=length(v)*1.3+.045*sin(a*9.);
+      }else if(material==2){
+        vec2 grid=v*vec2(12.,8.);
+        grid.x+=.5*floor(grid.y);
+        vec2 f=fract(grid);
+        float seed=hash(floor(grid)+step(1.,f.x+f.y)*.45);
+        angle=seed*6.283;stripe+=seed*.16;
+      }
+      float phase=stripe*7.5+.53*sin(v.x*4.+v.y*1.2);
+      vec2 slope=vec2(.1*sin(phase+v.x*2.),.14*cos(phase));
+      slope+=vec2(1.8*q.x,1.65*q.y)*tan(tilt);
+      if(kind==2)slope+=vec2(.28*sin(8.*v.x),.35*cos(7.*v.y));
+      vec3 N=normalize(vec3(slope,1.));
+      vec3 k=normalize(vec3(cos(angle),sin(angle),-dot(slope,vec2(cos(angle),sin(angle)))));
+      vec3 k2=cross(N,k);
+      vec3 spec=orders(H,k)+.58*orders(H,k2);
+      float s=pow(max(dot(N,H),0.),45.);
+      float glow=1.-smoothstep(0.,150.,length(dl));
+      float base=.755+.091*cos(phase)+.055*sin(phase*2.15+.7)+.103*s+.095*glow;
+      if(kind==1)base=.835+.067*cos(phase)+.06*s;
+      if(kind==2)base=.62+.12*cos(phase)+.13*s;
+      float grain=(tex-.5)*.054;
+      base+=grain+.009*sin(3.14159*(xy.y*1.2+xy.x*.33));
+      vec3 silver=clamp(vec3(base)+vec3(.002,.001,.047),.24,.985);
+      float strength=kind==2 ? .93 : (kind==1 ? .39 : .79);
+      if(kind==0){
+        // The printed name, edition and barcode have a quieter silver underlay.
+        strength*=.24+.76*smoothstep(.0,.25,min(length((uv-vec2(.10,.83))*vec2(1.1,1.)),length(uv-vec2(.9,.90))));
+        strength*=.33+.67*smoothstep(.03,.33,uv.y);
+      }
+      float peak=max(spec.r,max(spec.g,spec.b));
+      vec3 chroma=clamp(.5+strength*(spec-.47*peak),0.,1.);
+      vec3 rgb=overlay(silver,chroma);
+      if(kind==2)rgb=1.-(1.-silver)*(1.-clamp(spec*.92,0.,1.));
+      color=vec4(rgb,1.);
+    }`;
+  function setup(){
+    gl=sheet.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false});
+    if(!gl)return false;
+    program=gl.createProgram();
+    for(const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+      const shader=gl.createShader(type);
+      gl.shaderSource(shader,src);gl.compileShader(shader);
+      if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(program,shader);gl.deleteShader(shader);
+    }
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    gl.disable(gl.DITHER);
+    uniform=Object.fromEntries(['size','light','resolution','tilt','kind','material','spacing','heightZ'].map(key=>[key,gl.getUniformLocation(program,key)]));
+    gl.uniform1f(uniform.spacing,period);gl.uniform1f(uniform.heightZ,depth);
+    return true;
+  }
+  function draw(s,x,y){
+    const {canvas,box,ctx,kind}=s,{width:w,height:h}=canvas;
+    gl.viewport(0,0,w,h);
+    gl.uniform2f(uniform.resolution,w,h);
+    gl.uniform2f(uniform.size,box.width,box.height);
+    gl.uniform2f(uniform.light,x,y);
+    gl.uniform1f(uniform.tilt,s.bend);
+    gl.uniform1i(uniform.kind,kind);
+    gl.uniform1i(uniform.material,kind===0?mode:0);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    ctx.drawImage(sheet,0,sheet.height-h,w,h,0,0,w,h);
+  }
+  // CSS fallback: resample the grating along two screen-space axes for each lamp position.
+  function band(nm){
+    const bell=(center,width)=>Math.exp(-(((nm-center)/width)**2));
+    return [bell(620,42)+.53*bell(408,28),bell(535,35),bell(455,32)];
+  }
+  function fallback(s,x,y){
+    const {width:w,height:h}=s.box,style=s.el.style;
+    style.setProperty('--x',x+'px');style.setProperty('--y',y+'px');
+    const variety=s===surface?mode:0;
+    function strip(angle,weight){
+      const dx=cos(angle),dy=sin(angle),range=Math.abs(dx*w)+Math.abs(dy*h),stops=[];
+      for(let i=0;i<=32;i++){
+        const t=i/32-.5;
+        const lx=x-w/2-t*dx*range,ly=y-h/2-t*dy*range;
+        const hz=depth+Math.hypot(lx,ly,depth);
+        const slope=.1*sin(8*t)+t*2*Math.tan(s.bend);
+        const lambda=period*Math.abs((lx*dx+ly*dy-hz*slope)/(Math.hypot(lx,ly,hz)*Math.hypot(1,slope)));
+        const [a,b,c]=[1,2,3].map(m=>band(lambda/m));
+        const rgb=a.map((v,k)=>v+.5*b[k]+.3*c[k]);
+        const peak=Math.max(...rgb);
+        const values=rgb.map(n=>round(128+Math.min(127,Math.max(-128,265*(n-.47*peak)))));
+        stops.push('rgba('+values.join(',')+','+weight+')');
+      }
+      return 'linear-gradient('+(angle+Math.PI/2)+'rad,'+stops.join(',')+')';
+    }
+    const angle=.46+variety*.78;
+    style.setProperty('--spectrum',strip(angle,s.kind===1 ? .36 : .78)+','+strip(angle+Math.PI/2,.7));
+  }
+  let frame=0,dirty=true,last=0,target=null,webgl=false;
+  function invalidate(){if(!frame)frame=requestAnimationFrame(paint)}
+  function measure(){
+    const scale=Math.min(2,window.devicePixelRatio||1);
+    for(const s of surfaces)s.box=s.el.getBoundingClientRect();
+    let maxWidth=1,maxHeight=1;
+    for(const {canvas,box} of surfaces){
+      const w=Math.max(1,round(box.width*scale)),h=Math.max(1,round(box.height*scale));
+      if(canvas.width!==w)canvas.width=w;
+      if(canvas.height!==h)canvas.height=h;
+      maxWidth=Math.max(maxWidth,w);maxHeight=Math.max(maxHeight,h);
+    }
+    if(sheet.width!==maxWidth||sheet.height!==maxHeight){sheet.width=maxWidth;sheet.height=maxHeight}
+    dirty=false;
+  }
+  function paint(now){
+    frame=0;
+    if(dirty)measure();
+    const ref=surface.box,dt=Math.min(.032,(now-last)*.001);last=now;
+    const [px,py]=(!target||reduced.matches)?[ref.left+ref.width*.22,ref.top+ref.height*.13]:target;
+    for(const s of surfaces){
+      const {box}=s;
+      if(box.bottom<0||box.top>innerHeight||box.width===0)continue;
+      const goal=s.held ? .244346 : 0;
+      if(reduced.matches){s.bend=0;s.v=0}
+      else if(Math.abs(goal-s.bend)>.0002||Math.abs(s.v)>.002){
+        s.v+=(320*(goal-s.bend)-2*.32*Math.sqrt(320)*s.v)*dt;
+        s.bend=Math.max(-.244346,Math.min(.244346,s.bend+s.v*dt));invalidate();
+      }else{s.bend=goal;s.v=0}
+      const x=px-box.left,y=py-box.top;
+      // Identical light and surface normals need no redraw, including reduced motion.
+      const key=[box.width,box.height,s.canvas.width,s.canvas.height,x,y,s.bend,s.kind===0?mode:0,webgl].join('/');
+      if(s.previous===key)continue;
+      if(webgl)draw(s,x,y);else fallback(s,x,y);
+      s.previous=key;
+    }
+  }
+  function resize(){dirty=true;invalidate()}
+  function init(){
+    try{webgl=setup()}catch(e){webgl=false;console.warn('Silver foil:',e.message)}
+    for(const s of surfaces)s.previous=null;
+    document.documentElement.dataset.foil=webgl?'webgl':'css';
+    resize();
+  }
+  sheet.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();webgl=false;document.documentElement.dataset.foil='css';
+    for(const s of surfaces)s.ctx.clearRect(0,0,s.canvas.width,s.canvas.height);
+    invalidate();
+  });
+  sheet.addEventListener('webglcontextrestored',init);
+  const pointer=event=>{if(!reduced.matches && (!surface.box || surface.box.bottom>0)){target=[event.clientX,event.clientY];invalidate()}};
+  const release=()=>{if(surfaces.some(s=>s.held)){surfaces.forEach(s=>s.held=false);invalidate()}};
+  for(const s of surfaces.filter(s=>s.el.tagName==='BUTTON')){
+    const press=()=>{s.held=true;invalidate()};
+    s.el.addEventListener('pointerdown',press);
+    s.el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')press()});
+    s.el.addEventListener('blur',release);
+  }
+  pass.addEventListener('click',()=>{mode=(mode+1)%3;engrave();invalidate()});
+  document.querySelector('.switch').addEventListener('click',()=>pass.click());
+  for(const event of ['pointerup','pointercancel','keyup','blur'])window.addEventListener(event,release);
+  document.addEventListener('pointermove',pointer,{passive:true});
+  document.addEventListener('pointerdown',pointer,{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{target=null;invalidate()});
+  window.addEventListener('scroll',resize,{passive:true});
+  window.addEventListener('resize',resize);
+  window.addEventListener('afterprint',resize);
+  if('ResizeObserver' in window)new ResizeObserver(resize).observe(pass);
+  const motionChange=()=>{target=null;invalidate()};
+  if(reduced.addEventListener)reduced.addEventListener('change',motionChange);
+  else reduced.addListener(motionChange);
+  init();
+})();
+
 </script>
 </body>
 </html>
