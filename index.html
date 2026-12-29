@@ -379,74 +379,17 @@ html:not(.with-flips) :is(.directory,.index-trigger,.switch,.return,.read-next,.
 .crop:nth-child(2){top:-15px;right:-15px;transform:rotate(90deg)}
 .crop:nth-child(3){bottom:-15px;right:-15px;transform:rotate(180deg)}
 .crop:nth-child(4){bottom:-15px;left:-15px;transform:rotate(-90deg)}
-.bench{border:1px solid #ffffff1a;background:#15141afa;border-radius:21px;padding:24px 28px 18px;box-shadow:inset 0 1px #ffffff04}
-.samples{gap:clamp(12px,1.65vw,22px)}
-.sample{flex:1;min-width:0;border-radius:12px;text-align:left}
-.chip{display:block;height:clamp(62px,8svh,86px);position:relative;border-radius:11px;box-shadow:0 4px 8px #0004}
-.sample .chip:after{box-shadow:inset 0 0 0 1px #ffffff3d,inset 0 2px 1px #fffa,inset 0 -2px 1px #0004}
-.sample:hover .chip{outline:1px solid #ffffff85;outline-offset:3px}
-.sample[aria-pressed=true] .chip{outline:1px solid #e7e6ef;outline-offset:4px}
-.caption{gap:9px;padding-top:13px;color:#b8b7c4;font-size:13px;font-weight:480;letter-spacing:.055em}
-.caption i{font:11px var(--mono);color:#898894;letter-spacing:.04em}
-.sample[aria-pressed=true] .caption{color:white}
-.sample[aria-pressed=true] .caption:after{content:"";width:5px;height:5px;background:currentColor;border-radius:50%;margin-left:auto;margin-right:2px}
-.row{margin-top:19px;padding-top:15px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:clamp(14px,3vw,42px)}
-.control,.labels{gap:clamp(13px,2.2vw,29px);justify-content:space-between}
-.imprint,.tag,.lever,.knob,.bar,.seal{position:relative;isolation:isolate;flex:none}
-.imprint,.tag{justify-content:center;color:var(--ink);font-weight:650}
-.imprint{height:42px;min-width:116px;gap:9px;border-radius:11px;box-shadow:0 3px 9px #0004}
-.imprint canvas.star{width:20px;height:20px}
-.imprint:hover{filter:brightness(1.07)}
-.check{display:flex;align-items:center;gap:9px;position:relative;white-space:nowrap}
-.check input,.rail input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:2;opacity:0}
-.lever{width:45px;height:26px;border-radius:20px;background:#303039;box-shadow:inset 0 1px 3px #0006}
-.lever:after{content:"";width:20px;height:20px;position:absolute;border-radius:50%;left:3px;top:3px;background:#e9e9f1;box-shadow:0 1px 4px #0006;transition:transform .2s}
-input:checked+.lever:after{transform:translateX(19px);background:#1c1b23}
-input:not(:checked)+.lever .foil{opacity:0}
-.check:has(:focus-visible) .lever,.rail:has(:focus-visible){outline:2px solid white;outline-offset:4px}
-.power,.check,.meter{color:#ceced9;font-size:13px}
-.power{gap:15px}
-.rail{position:relative;flex:1;min-width:64px;height:36px;border-radius:7px}
-.rail input{touch-action:pan-y}
-.line,.bar{height:6px;border-radius:9px;background:#37363f;overflow:hidden;box-shadow:inset 0 1px 2px #0006}
-.line{position:absolute;top:15px;width:100%}
-.line:after{content:"";display:block;background:#aaa9b7;width:calc(var(--power) * 100%);height:100%}
-.knob{position:absolute;left:calc((100% - 20px) * var(--power));width:20px;height:20px;top:8px;border-radius:50%;box-shadow:0 1px 4px #000c}
-.meter{gap:10px;width:40%;min-width:90px}
-.bar{flex:1;height:8px}
-.bar .foil{clip-path:inset(0 calc(100% - var(--power) * 100%) 0 0 round 9px)}
-output{font:12px var(--mono);text-align:right;width:4ch;color:#cccbd7}
-.labels{justify-content:flex-end;gap:15px}
-.tag{display:inline-flex;border-radius:18px;padding:0 13px;height:26px;letter-spacing:.12em;font:700 11px/26px var(--mono);align-items:center}
-.seal{width:72px;height:72px;border-radius:50%;filter:drop-shadow(0 3px 3px #0007)}
-.seal canvas.relief{z-index:1}
-.sr{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden;white-space:nowrap}
-@media(max-width:960px){
-.bench{padding-inline:20px}.row{grid-template-columns:auto 1fr auto;gap:23px}
- .power{gap:10px}.control{gap:18px}.labels{gap:10px}.seal{width:60px;height:60px}.imprint{min-width:98px}
-}
-@media(min-width:680px) and (max-width:820px){
- .meter{width:35%}.row{gap:14px}.tag{padding:0 8px;letter-spacing:.02em}.control{gap:14px}.check{gap:6px}.power{gap:8px}.imprint{min-width:90px}
-}
-@media(max-width:679.98px){
- .samples{display:grid;grid-template-columns:1fr;gap:14px}
- .sample{display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:14px}
- .sample .caption{grid-area:1/1;padding:0;gap:7px;font-size:12px}
- .chip{height:48px;border-radius:9px}.row{grid-template-columns:1fr;gap:16px;padding-top:19px}
- .power{gap:17px}.labels{justify-content:space-between}.meter{width:35%}
- .tag{margin-left:auto}.seal{width:66px;height:66px}
-}
 :root{--power:.76}
 body{background:radial-gradient(ellipse 65% 490px at 50% 260px,#1f1f2c70,transparent)}
 header.wrap{min-height:76px;display:flex;gap:26px;align-items:center;justify-content:start}
 header .nav{display:flex;flex:1;gap:clamp(17px,3vw,42px)}
-header .actions,.mode,.control,.power,.meter,.imprint,.labels,.samples,.caption{display:flex;align-items:center}
+header .actions,.mode{display:flex;align-items:center}
 header .actions{gap:10px}
 header .print{margin-left:8px;min-height:38px;padding:0 17px;border-radius:11px}
 button:disabled{opacity:.45;cursor:default}
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit}
-button:focus-visible,.check:has(:focus-visible) .lever,.rail:has(:focus-visible){outline:2px solid #f1f3ff;outline-offset:4px}
+button:focus-visible{outline:2px solid #f1f3ff;outline-offset:4px}
 .hero{display:none}
 .stage{--width:min(88%,clamp(535px,calc(126svh - 420px),825px));display:grid;place-items:center}
 .cut{position:relative;width:var(--width);aspect-ratio:1.296;display:grid;align-items:center}
@@ -455,23 +398,6 @@ button:focus-visible,.check:has(:focus-visible) .lever,.rail:has(:focus-visible)
 .business.scene{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:var(--corner);isolation:isolate;touch-action:manipulation}
 .with-flips .business .pass,.with-flips .business .koch{display:block;position:absolute;inset:0;border-radius:inherit;width:100%;height:100%;aspect-ratio:auto;pointer-events:none;border:none;overflow:hidden;background:linear-gradient(130deg,#24242e,#111018 40%,#1d1d2a 84%,#101017);box-shadow:0 1px #75757e,0 2px #44444f,0 3px #24242a,0 4px #07060b,0 14px 23px -10px #000b,0 26px 54px -20px #000a}
 .business .front:before,.business .back:before,.ticket:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-3;background:var(--grain),radial-gradient(ellipse 77% 110% at var(--x,38%) var(--y,26%),rgb(193 202 243 / calc(.22 * var(--gloss,1) * var(--power))),transparent 76%);opacity:.86;box-shadow:inset 0 0 0 1px #ffffff42,inset 0 2px #fff1,inset 0 -2px 2px #0009}
-.bench{margin:0 auto clamp(46px,5vw,74px);max-width:1060px;line-height:1.45;font-size:14px}
-.bench .foil{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-radius:inherit;pointer-events:none}
-.bench .chip .foil{z-index:0}
-.bench .foil:after,.sample .chip:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
-.bench .foil:after{box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 2px #0005}
-.bench .rail input,.check input{cursor:pointer}
-.bench .tag{align-items:center}
-.bench .seal{display:block}
-.bench .labels .relief{z-index:1}
-[data-foil=css] .ink{--finish:linear-gradient(136deg,#eae9f0,#c5c4d0 50%,#f3f3fa 93%)}
-[data-foil=css] .ink:before{mix-blend-mode:overlay;opacity:.5}
-[data-foil=css] .bench .foil[data-m="1"]{background:repeating-linear-gradient(103deg,#ffffff20 0px,transparent 1px 2px),linear-gradient(104deg,#797986,#e7e7ef,#9695a4)}
-[data-foil=css] .bench .foil[data-m="2"]:not(.ink){--finish:repeating-conic-gradient(#7e7f8f,#e5e5f3 19deg,#747481 44deg,#cdccd8 64deg,#7e7f8f 90deg)}
-[data-foil=css] .bench .foil[data-m="2"]:before{mask:conic-gradient(transparent 65deg,#000 90deg,transparent 115deg,transparent 245deg,#000 270deg,transparent 295deg)}
-[data-foil=css] .bench .foil[data-m="3"]{--finish:var(--shards)}
-[data-foil=css] .bench .foil[data-m="3"]:before{mask-image:var(--shardsMask)}
-[data-foil=css] .bench .foil[data-m="4"]{--finish:var(--film) center/cover}
 .with-flips details .ticket{isolation:isolate;overflow:hidden;color:#e3e3ee;box-shadow:0 1px #81808d,0 2px #393840,0 6px 14px -6px #000b; background:linear-gradient(131deg,#22222c,#101018 51%,#1e1d2a)}
 .with-flips #transwarp .ticket{background:linear-gradient(135deg,#25212d,#131118 50%,#24202e)}
 .with-flips #t2av .ticket{background:linear-gradient(138deg,#1b242b,#101117 51%,#191f2e)}
@@ -491,7 +417,6 @@ footer #feedback{top:100%}
  :root{--gutter:26px}header.wrap{gap:18px}header .nav{gap:16px}
  .mode button{min-width:46px;padding-inline:10px}
  header .print{margin-left:0;padding-inline:11px}
- .bench .labels{gap:9px}
 }
 @media(max-width:749px){
  header.wrap{display:grid;grid-template-columns:auto 1fr;row-gap:2px;column-gap:8px;padding:13px 0 1px}
@@ -509,8 +434,6 @@ footer #feedback{top:100%}
  .stage{--width:min(88%,44svh,408px)}
  .cut{aspect-ratio:45.36/88}
  .frame{aspect-ratio:63/88;--corner:4.8% / 3.43636%}
- .bench{padding:19px 18px 14px}
- .sample{grid-template-columns:minmax(84px,1fr) 2fr}
  .ticket .stock{font-size:9px}
  .ticket .role{font-size:clamp(11px,3.5cqw,14px)}
 }
@@ -522,10 +445,8 @@ footer #feedback{top:100%}
  .actions .print svg{display:none}
  header .actions .print{padding-inline:8px}
  .frame .crop{width:13px;height:13px}
- .bench{padding-inline:15px}
 }
 @media(forced-colors:active){.ticket.plated .company,.ticket.plated .etch{opacity:1}}
-@media(max-width:679.98px){.bench .samples{display:grid;grid-template-columns:1fr}}
 .ticket .company{font-weight:650;letter-spacing:-.026em}
 #transwarp .company{letter-spacing:.035em}
 @media(max-width:600px){.ticket .company{font-weight:630;letter-spacing:-.012em}}
@@ -536,13 +457,13 @@ footer #feedback{top:100%}
 }
 @page{size:A4;margin:12mm 15mm}
 @media print{
-  .stage,.bench,#status{display:none!important}
+  .stage{display:none!important}
   .scene{transform:none!important}.reverse-title,.back-foot{display:none!important}.story{display:block}
   .lacquer,.relief,.specimen,.flare,.contact svg,.crest,.mark,.graphic,.foil canvas{display:none!important}
   .intro{display:contents}.hero .contact{display:flex}.heading,.identity,.period{display:flex;align-items:baseline}
   .paper-email{color:#1c1c1c}.summary-main,.dek{display:block}.hero .intro .contact{margin-left:auto}
   body{font-family:Arial,"PingFang SC",sans-serif}.subtitle{font-family:Georgia,serif;font-style:italic}
-  .ticket,.meta,.legend,.deck{display:contents}.etch,.folio,.stock,.tech,.gridprint,.seal{display:none!important}
+  .ticket,.meta,.legend,.deck{display:contents}.etch,.folio,.stock,.tech,.gridprint{display:none!important}
   .more b{margin-right:.7em}.period,.identity{align-items:center}.role{font-weight:400}h1,h2,h3,.company{font-weight:600}
   summary{list-style:none}summary::-webkit-details-marker{display:none}
 
@@ -616,28 +537,6 @@ footer #feedback{top:100%}
       </button>
     </div></div>
   </section>
-<section class="bench" aria-label="镭射箔零件表">
- <div class="samples" role="group" aria-label="选择收藏卡的烫印材质">
-  <button class="sample" aria-pressed="true"><span class="chip"><span class="foil" data-m="0"></span></span><span class="caption"><i>01</i>彩虹膜</span></button>
-  <button class="sample" aria-pressed="false"><span class="chip"><span class="foil" data-m="1"></span></span><span class="caption"><i>02</i>拉丝</span></button>
-  <button class="sample" aria-pressed="false"><span class="chip"><span class="foil" data-m="2"></span></span><span class="caption"><i>03</i>星芒</span></button>
-  <button class="sample" aria-pressed="false"><span class="chip"><span class="foil" data-m="3"></span></span><span class="caption"><i>04</i>碎钻</span></button>
-  <button class="sample" aria-pressed="false"><span class="chip"><span class="foil" data-m="4"></span></span><span class="caption"><i>05</i>幻彩</span></button>
- </div>
- <div class="row">
-  <div class="control">
-   <button class="imprint" id="press" title="烫印下一张编号收藏卡"><span class="foil ink" data-m="0"></span><canvas class="star" width="80" height="80" aria-hidden="true"></canvas>烫印</button>
-   <label class="check"><input type="checkbox" role="switch" checked id="gloss"><span class="lever"><span class="foil" data-m="0"></span></span>高光</label>
-  </div>
-  <label class="power">光强<span class="rail"><input type="range" id="power" min="0" max="100" value="76"><span class="line"></span><span class="knob"><span class="foil" data-m="2"></span></span></span></label>
-  <div class="labels">
-   <div class="meter"><span class="bar" role="progressbar" aria-label="光强" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76"><span class="foil" data-m="0"></span></span><output for="power">76%</output></div>
-   <span class="tag"><span class="foil ink" data-m="1"></span>FOIL</span>
-   <span class="seal" role="img" aria-label="Mio 星芒圆章"><span class="foil ink" data-m="2"></span><canvas width="288" height="288" class="relief" aria-hidden="true"></canvas></span>
-  </div>
- </div>
-</section>
-<p role="status" class="sr" id="status"></p>
 
   <section class="panel" id="experience" aria-labelledby="work-title">
     <div class="heading">
@@ -1058,16 +957,6 @@ function orbit(g,x,y,r,count=19){
   }
   drawPlates();
 
-function icons(){
- const q=$('.star').getContext('2d');q.fillStyle='#17151e';spark(q,33,42,37);spark(q,60,19,15);
- const s=$('.seal canvas').getContext('2d');s.scale(4,4);s.translate(36,36);s.fillStyle=s.strokeStyle='#1a1923';s.lineWidth=.65;
- for(let i=0;i<76;i++){s.rotate(tau/76);s.fillRect(-.34,32,.68,2.6)}
- ring(s,0,0,31);ring(s,0,0,21);s.lineWidth=.35;ring(s,0,0,19);
- spark(s,0,0,18,8);s.font='bold 6.6px Arial';s.textAlign='center';
- let type='MIO   ✦   MIO   ✦   ';for(const t of type){s.fillText(t,0,-23.6);s.rotate(tau/type.length)}
- const seal=$('.seal .foil');seal.style.clipPath='polygon('+Array.from({length:96},(_,i)=>{let r=i%2?49:50;return (50+r*cos(i*pi/48))+'% '+(50+r*sin(i*pi/48))+'%'}).join(',')+')'
-}
-icons();
 // Trace the original SVG plates in their own coordinate systems. The separate
 // foil channels preserve the perforations and fine negative spaces in the dies.
 function trace(g,node){
@@ -1168,7 +1057,7 @@ function koch(g,W,H){
  g.restore()
 }
 
-let edition=1,version=1;
+const edition=1,version=1;
 function engrave(s){
  const {w,h}=s, tall=w<h, u=min(w,h),W=w/u,H=h/u;
  const c=canvas(s.canvas.width,s.canvas.height),g=c.getContext('2d',{willReadFrequently:true}),base=s.el.previousElementSibling;
@@ -1496,7 +1385,7 @@ function texture(){
  for(const id of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,id,gl.CLAMP_TO_EDGE);
  return tex
 }
-let power=.76,gloss=true;
+const power=.76,gloss=true;
 function render(s,x,y,ax,ay){
  const {width:w,height:h}=s.canvas;
  if(s.face){
@@ -1542,7 +1431,7 @@ const elements=$$('.foil').map(el=>{
  const mat=el.matches('.crest')?2:Number(el.dataset.m||0);
  el.dataset.m=mat;
  return {el,face,scene,ticket,onBack,canvas:c,ctx:c.getContext('2d'),holder:scene?scene.node:el,
- ink:+el.matches('.badge,.print,.ink'),mat,visible:true,version:0,prev:'',bx:0,by:0,vx:0,vy:0,held:false}
+ ink:+el.matches('.badge,.print'),mat,visible:true,version:0,prev:'',bx:0,by:0,vx:0,vy:0,held:false}
 });
 const faces=elements.filter(s=>s.face);
 let dirty=true,frame=0,last=0,paused=false;
@@ -1680,51 +1569,19 @@ document.addEventListener('pointerdown',e=>{
  const s=elements.find(s=>target.contains(s.el)&&(!s.face||s.onBack===s.scene.node.classList.contains('turned')));
  if(!s)return;
  const rect=s.holder.getBoundingClientRect();
- pressed={s,x:e.clientX,id:e.pointerId,range:target.classList.contains('power')};
+ pressed={s,id:e.pointerId};
  s.held=true;
  bendAt(s,2*(e.clientX-rect.left)/rect.width-1,2*(e.clientY-rect.top)/rect.height-1)
-},{passive:true});
-addEventListener('pointermove',e=>{
- if(pressed?.range&&e.pointerId===pressed.id){
-  bendAt(pressed.s,clamp((e.clientX-pressed.x)/8,-1,1),.14);pressed.x=e.clientX
- }
 },{passive:true});
 function release(e){
  if(pressed&&(!e.pointerId||pressed.id===e.pointerId)){pressed.s.held=false;pressed=null;wake()}
 }
 for(const event of ['pointerup','pointercancel','blur'])addEventListener(event,release);
-function impulse(s,value){
- if(!reduced.matches){s.elapsed=0;s.vx=value;s.vy=-1.3;wake()}
-}
 $('#pause').onclick=()=>{
  paused=!paused;const p=$('#pause');p.setAttribute('aria-pressed',paused);
  p.title=paused?'继续灯光':'暂停灯光';p.setAttribute('aria-label',p.title);wake()
 };
 $('#gpu').onclick=()=>engine(true);$('#css').onclick=()=>engine(false);
-$$('.sample').forEach((el,i)=>el.onclick=()=>{
- $$('.sample').forEach(s=>s.setAttribute('aria-pressed',s===el));
- for(const f of faces){f.mat=i;f.el.dataset.m=i}
- impulse(elements.find(s=>el.contains(s.el)),3.6);
- $('#status').textContent='已切换到'+el.lastElementChild.lastChild.textContent;wake()
-});
-$('#press').onclick=()=>{
- edition=edition%999+1;version++;
- for(const f of faces)impulse(f,4.2);
- impulse(elements.find(s=>$('#press').contains(s.el)),3);
- $('#status').textContent='已烫印 Mio 第 '+edition+' 号';wake()
-};
-$('#gloss').onchange=e=>{
- gloss=e.target.checked;
- impulse(elements.find(s=>$('.lever').contains(s.el)),gloss?4:-4);
- root.style.setProperty('--gloss',gloss?1:0);wake()
-};
-$('#power').oninput=e=>{
- const value=+e.target.value,prev=power;
- power=value/100;root.style.setProperty('--power',power);
- $('output').textContent=value+'%';$('.bar').setAttribute('aria-valuenow',value);
- if(!pressed)impulse(elements.find(s=>$('.knob').contains(s.el)),Math.sign(power-prev)*2.2);
- resize()
-};
 const turnObserver=new MutationObserver(resize);
 for(const scene of scenes)turnObserver.observe(scene.node,{attributes:true,attributeFilter:['class']});
 addEventListener('afterprint',resize);
