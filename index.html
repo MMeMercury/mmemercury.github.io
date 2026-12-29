@@ -35,7 +35,7 @@ header,.heading,footer .wrap,figcaption{justify-content:space-between}
 header{min-height:80px;border-bottom:1px solid var(--line)}
 .wordmark{font-size:26px;letter-spacing:-.04em;font-weight:800;gap:11px}
 .nav{gap:clamp(24px,3.25vw,48px);font-size:14px;color:var(--note);font-weight:500}
-.nav a,.toggle-all,.copy,.outgoing a{line-height:44px}
+.nav a,.copy,.outgoing a{line-height:44px}
 .link,.copy,.email,.hint,.specimen{transition:color .18s,border-color .18s,background-color .18s}
 .link:hover,.nav .current,.copy:hover,summary:hover .hint,details[open] .hint,.specimen:hover .switch,footer a:hover{color:var(--text)}
 .foil{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(162deg,#b4b3bf,#e9e8f0 30%,#bdbcc8 52%,#ecebf2 78%,#b6b5c1);color:var(--ink)}
@@ -58,8 +58,11 @@ h1{font:800 clamp(82px,8.25vw,116px)/1.04 var(--sans);letter-spacing:-.047em;mar
 .email,.copy{font-size:14px;gap:9px}
 .email{font:500 14px/1.4 var(--mono);padding:12px 16px;min-height:44px;border:1px solid #ffffff29;border-radius:12px;background:var(--panel)}
 .email:hover{border-color:#ffffff66}
-.copy,.toggle-all{color:var(--note)}
-.copy svg{width:15px}.toggle-all{font-size:14px}
+.copy{color:var(--note)}
+.copy svg{width:15px}
+#experience .back{cursor:pointer}
+#experience .back:focus-visible{outline-offset:-9px}
+#experience .legend{justify-content:flex-start}
 #feedback{position:absolute;top:calc(100% + 5px);left:0;font-size:13px;color:var(--note)}
 .specimen{grid-row:1/3;grid-column:2;padding:19px 19px 0;border:1px solid #ffffff21;border-radius:24px;background:var(--panel);box-shadow:0 24px 48px -28px #000e;min-width:0}
 .pass{display:block;width:100%;aspect-ratio:1.8;touch-action:manipulation}
@@ -193,7 +196,7 @@ footer .mail{font:14px var(--mono)}
   .pass{border-radius:10px}figcaption{font-size:11px;min-height:41px}
   .heading{gap:8px;margin-bottom:16px}
   h2{font-size:23px;gap:12px}h2 i{font-size:11px;letter-spacing:.12em}
-  .toggle-all{font-size:13px}
+
   .bio{padding:22px;gap:28px}.bio h3{font-size:21px}
   .bio dl div{display:block}
   footer .wrap{display:grid;grid-template-columns:1fr auto;gap:14px}
@@ -546,7 +549,7 @@ footer #feedback{top:100%}
   :root{--ink:#1c1c1c;--paper:white;--text:var(--ink);--note:#494949;--line:#b6b6b6}
   html,body{background:white;font-size:10.5pt;line-height:1.5}
   .wrap{width:100%;max-width:none}
-  header,.skip,.hint,.toggle-all,.copy,#feedback,footer,.outgoing,.intro p,.kicker{display:none!important}
+  header,.skip,.hint,.copy,#feedback,footer,.outgoing,.intro p,.kicker{display:none!important}
   .hero{display:flex;align-items:center;justify-content:space-between;padding:0 0 8pt;gap:0;border-bottom:1px solid}
   .hero>div:first-child{display:flex;align-items:baseline;gap:13pt}
   h1{font-size:25pt;letter-spacing:.02em;margin:0}
@@ -639,7 +642,6 @@ footer #feedback{top:100%}
   <section class="panel" id="experience" aria-labelledby="work-title">
     <div class="heading">
       <h2 id="work-title">实习经历 <i lang="en">Experience</i></h2>
-      <button type="button" class="toggle-all link" aria-controls="fieldquantum transwarp" hidden>全部翻面</button>
     </div>
     <div class="deck">
     <details class="scene" id="fieldquantum">
@@ -654,15 +656,13 @@ footer #feedback{top:100%}
         </span>
         <span class="legend">
           <span class="dek">从零独立设计、开发并上线 GPU 调度平台，统一管理 <span class="unit"><span class="measure">496</span> 张 GPU</span> 和 <span class="unit"><span class="measure">16</span> 张 DCU</span>，覆盖五个训练资源池。</span>
-          <span class="hint" aria-hidden="true"><span>翻面</span><span class="sign"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3M16 5h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3M12 3v18M2 12h6m-3-3 3 3-3 3"/></svg></span></span>
         </span>
       </summary>
-      <div class="more back" id="back-fieldquantum">
+      <div class="more back" id="back-fieldquantum" tabindex="0" role="group" aria-label="FieldQuantum 实习详情，按回车翻回正面" aria-keyshortcuts="Enter Space Escape">
         <canvas class="relief" aria-hidden="true"></canvas><span class="lacquer foil" data-face="2" aria-hidden="true"></span>
         <div class="reverse-title">
           <span class="badge foil" aria-hidden="true">01</span>
           <h3>FieldQuantum<small>GPU 调度平台 · <span class="unit">496 张 GPU</span></small></h3>
-          <button type="button" class="return"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>翻回正面</button>
         </div>
         <div class="story" tabindex="0" role="region" aria-label="FieldQuantum 详情">
         <p><b>跨集群训练</b>封装 Slurm 和云厂商 API，为腾讯云 TI-ONE、阿里云、京沪 V100 和神威 A100 五个资源池提供统一的预检与提交接口。在 TI-ONE 上用 torchrun 完成双机训练、跨节点求和校验和结果下载。</p>
@@ -686,15 +686,13 @@ footer #feedback{top:100%}
         </span>
         <span class="legend">
           <span class="dek">开发金融异常调查系统，编排多个智能体并行取证，供风控人员复核。为长任务实现检查点恢复，并追踪工具调用。</span>
-          <span class="hint" aria-hidden="true"><span>翻面</span><span class="sign"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3M16 5h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3M12 3v18M2 12h6m-3-3 3 3-3 3"/></svg></span></span>
         </span>
       </summary>
-      <div class="more back" id="back-transwarp">
+      <div class="more back" id="back-transwarp" tabindex="0" role="group" aria-label="星环科技 实习详情，按回车翻回正面" aria-keyshortcuts="Enter Space Escape">
         <canvas class="relief" aria-hidden="true"></canvas><span class="lacquer foil" data-face="2" aria-hidden="true"></span>
         <div class="reverse-title">
           <span class="badge foil" aria-hidden="true">02</span>
           <h3>星环科技<small>FinAgents-RCA · 金融多智能体平台研发</small></h3>
-          <button type="button" class="return"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>翻回正面</button>
         </div>
         <div class="story" tabindex="0" role="region" aria-label="星环科技 详情">
         <p><b>工作流编排</b>用 LangGraph 编排财务分析、新闻调查与异常对账。各智能体通过 Redis 共享中间状态，任务、证据和检查点写入 PostgreSQL，中断后可从检查点继续执行。</p>
@@ -775,7 +773,7 @@ footer #feedback{top:100%}
 <script>
 (()=>{
   const find=s=>document.querySelector(s);
-  const printButton=find('.print'), copy=find('.copy'), expand=find('.toggle-all');
+  const printButton=find('.print'), copy=find('.copy');
   const entries=Array.from(document.querySelectorAll('details'));
   const business=find('.business');
   const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -807,7 +805,7 @@ footer #feedback{top:100%}
     front.tabIndex=turned?-1:0;
     if(!turned)front.removeAttribute('aria-hidden');
     if(changed){
-      if(turned && front.contains(active))back.querySelector('.return').focus({preventScroll:true});
+      if(turned && front.contains(active))(back.querySelector('.return')||back).focus({preventScroll:true});
       if(!turned && (back.contains(active)||active===back))front.focus({preventScroll:true});
       if(turned){
         const scroller=card.querySelector('.story');
@@ -840,13 +838,33 @@ footer #feedback{top:100%}
   }):null;
   for(const card of cards){
     const back=card.querySelector('.back'),returnButton=back.querySelector('.return');
+    const story=card.querySelector('.story'),next=card.querySelector('.read-next');
     const close=()=>{turn(card,false);card.querySelector('.front').focus({preventScroll:true})};
-    returnButton.addEventListener('click',close);
+    if(returnButton){
+      returnButton.addEventListener('click',close);
+    }else{
+      // Let links, paging, text selection and scrolling keep their native behavior.
+      let start;
+      back.addEventListener('pointerdown',e=>{
+        start={x:e.clientX,y:e.clientY,scroll:story.scrollTop};
+      },{passive:true});
+      back.addEventListener('click',e=>{
+        if(e.target.closest('a,button')||e.defaultPrevented)return;
+        if(e.detail&&start&&(Math.hypot(e.clientX-start.x,e.clientY-start.y)>7||story.scrollTop!==start.scroll))return;
+        const selection=window.getSelection();
+        if(selection&&!selection.isCollapsed&&selection.containsNode(back,true))return;
+        close();
+      });
+      back.addEventListener('keydown',e=>{
+        if(e.target===back&&!e.repeat&&(e.key==='Enter'||e.key===' ')){
+          e.preventDefault();close();
+        }
+      });
+    }
     card.addEventListener('keydown',event=>{
       if(event.key==='Escape' && card.classList.contains('turned')){event.preventDefault();close()}
     });
 
-    const story=card.querySelector('.story'),next=card.querySelector('.read-next');
     observer?.observe(story);
     story.addEventListener('scroll',()=>scrollState(card),{passive:true});
     next.addEventListener('click',()=>{
@@ -863,20 +881,7 @@ footer #feedback{top:100%}
   }
   window.addEventListener('resize',()=>entries.forEach(scrollState));
 
-  const jobs=entries.filter(d=>d.closest('#experience'));
-  [printButton,copy,expand].forEach(b=>b.hidden=false);
-  function sync(){
-    const all=jobs.every(d=>d.open);
-    expand.textContent=all?'全部翻回':'全部翻面';
-    expand.setAttribute('aria-label',all?'全部翻回实习卡正面':'翻面查看全部实习经历');
-  }
-  jobs.forEach(item=>item.addEventListener('toggle',sync));
-  expand.addEventListener('click',()=>{
-    const next=!jobs.every(d=>d.open);
-    jobs.forEach(d=>d.open=next);
-    sync();
-  });
-  sync();
+  [printButton,copy].forEach(b=>b.hidden=false);
   let printState;
   window.addEventListener('beforeprint',()=>{
     if(!printState) printState=entries.map(d=>d.open);
@@ -885,7 +890,6 @@ footer #feedback{top:100%}
   window.addEventListener('afterprint',()=>{
     if(printState) entries.forEach((d,i)=>d.open=printState[i]);
     printState=null;
-    sync();
   });
   printButton.addEventListener('click',()=>window.print());
   let timer;
