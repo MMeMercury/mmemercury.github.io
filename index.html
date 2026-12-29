@@ -30,14 +30,14 @@ body{color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:ant
 .wrap{max-width:1224px;margin:auto;width:calc(100% - 2 * var(--gutter))}
 .skip{position:absolute;top:-100px;left:12px;padding:12px;background:var(--panel);z-index:3}
 .skip:focus{top:12px}
-header,.wordmark,.nav,.print,.heading,.identity,.contact,.email,.copy,.kicker,.outgoing,.switch,figcaption,.hint,.period,footer .wrap{display:flex;align-items:center}
+header,.wordmark,.nav,.print,.heading,.identity,.contact,.email,.copy,.kicker,.outgoing,.switch,figcaption,.period,footer .wrap{display:flex;align-items:center}
 header,.heading,footer .wrap,figcaption{justify-content:space-between}
 header{min-height:80px;border-bottom:1px solid var(--line)}
 .wordmark{font-size:26px;letter-spacing:-.04em;font-weight:800;gap:11px}
 .nav{gap:clamp(24px,3.25vw,48px);font-size:14px;color:var(--note);font-weight:500}
 .nav a,.copy,.outgoing a{line-height:44px}
-.link,.copy,.email,.hint,.specimen{transition:color .18s,border-color .18s,background-color .18s}
-.link:hover,.nav .current,.copy:hover,summary:hover .hint,details[open] .hint,.specimen:hover .switch,footer a:hover{color:var(--text)}
+.link,.copy,.email,.specimen{transition:color .18s,border-color .18s,background-color .18s}
+.link:hover,.nav .current,.copy:hover,.specimen:hover .switch,footer a:hover{color:var(--text)}
 .foil{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(162deg,#b4b3bf,#e9e8f0 30%,#bdbcc8 52%,#ecebf2 78%,#b6b5c1);color:var(--ink)}
 .crest,.flare{display:inline-block;width:32px;height:32px;clip-path:polygon(50% 0%,56% 29%,75% 6.7%,65% 35%,93.3% 25%,71% 44%,100% 50%,71% 56%,93.3% 75%,65% 65%,75% 93.3%,56% 71%,50% 100%,44% 71%,25% 93.3%,35% 65%,6.7% 75%,29% 56%,0 50%,29% 44%,6.7% 25%,35% 35%,25% 6.7%,44% 29%)}
 .print,.pass{border-radius:12px;box-shadow:inset 0 1px 0 #fff9,0 3px 7px #0004}
@@ -60,9 +60,9 @@ h1{font:800 clamp(82px,8.25vw,116px)/1.04 var(--sans);letter-spacing:-.047em;mar
 .email:hover{border-color:#ffffff66}
 .copy{color:var(--note)}
 .copy svg{width:15px}
-#experience .back{cursor:pointer}
-#experience .back:focus-visible{outline-offset:-9px}
-#experience .legend{justify-content:flex-start}
+details.scene .back{cursor:pointer}
+details.scene .back:focus-visible{outline-offset:-9px}
+details.scene .legend{justify-content:flex-start}
 #feedback{position:absolute;top:calc(100% + 5px);left:0;font-size:13px;color:var(--note)}
 .specimen{grid-row:1/3;grid-column:2;padding:19px 19px 0;border:1px solid #ffffff21;border-radius:24px;background:var(--panel);box-shadow:0 24px 48px -28px #000e;min-width:0}
 .pass{display:block;width:100%;aspect-ratio:1.8;touch-action:manipulation}
@@ -107,9 +107,6 @@ summary::marker{content:""}
 .dek{font-size:14px;line-height:1.84;text-wrap:pretty;color:#c5c4cf;max-width:47em}
 .unit{white-space:nowrap}
 .measure{font:600 14px var(--mono);color:var(--text)}
-.hint{flex:none;font-size:12px;justify-content:end;color:var(--note);gap:8px}
-.sign{font:400 21px/1 var(--mono);width:35px;height:35px;border-radius:50%;border:1px solid #ffffff35;display:grid;place-content:center;color:var(--text);transition:background .18s,color .18s}
-summary:hover .sign,details[open] .sign,summary:focus-visible .sign{background:#e9e8f0;color:var(--ink)}
 .more{margin:0 23px;border-top:1px solid var(--line);padding:20px 0 23px}
 .more p{font-size:15px;line-height:1.85;color:#c4c3ce;text-wrap:pretty}
 .more p+p{margin-top:16px}
@@ -140,7 +137,6 @@ h3{font-weight:650;line-height:1.28;letter-spacing:-.025em}
   .stamp{width:3.4em}
   .legend{gap:12px;padding:14px 7px 6px}
   .dek{line-height:1.8;font-size:14px}
-  .hint{font-size:0;gap:0}.sign{height:30px;width:30px;font-size:18px}
   .more{margin:0 17px;padding-block:16px}
   .more p{font-size:14px}
 }
@@ -205,7 +201,7 @@ footer .mail{font:14px var(--mono)}
 @media(max-width:374px){.email svg,.copy svg{display:none}.contact{gap:9px}h2 i{display:none}.period{gap:6px}}
 /* Independent, co-located faces share the same projection and timing. */
 .business{position:relative;container-type:inline-size;border-radius:12px}
-.index-trigger,.switch,.return,.read-next{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;white-space:nowrap}
+.index-trigger,.switch,.read-next{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;white-space:nowrap}
 .index-trigger,.switch{min-height:44px}
 .index-trigger:hover,.switch:hover,.read-next:hover{color:var(--text)}
 figcaption{gap:8px}
@@ -244,8 +240,6 @@ figcaption{gap:8px}
 .reverse-title{min-height:80px;padding:12px 0;border-bottom:1px solid #ffffff21}
 .reverse-title h3{font-size:21px;line-height:1.24;letter-spacing:-.025em}
 .reverse-title small{font:400 13px/1.4 var(--sans);margin-top:4px;display:block;color:#babac8;letter-spacing:.01em}
-.return{margin-left:auto;font-weight:550;font-size:13px;color:#e7e7f2;border:1px solid #ffffff38;border-radius:11px;padding:0 12px}
-.return:hover,.return:focus-visible{background:#e9e8f0;color:var(--ink)}
 .badge{font:600 14px/1 var(--mono);padding:10px 9px;border-radius:8px;background:linear-gradient(145deg,#aaaab6,#f4f3fa 47%,#bdbdcb);color:var(--ink)}
 .story{min-height:0;flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#8a8997 transparent;
   padding:15px 20px;margin-inline:3px;touch-action:pan-y pinch-zoom}
@@ -266,7 +260,6 @@ figcaption{gap:8px}
 .directory>a:after{content:"↗";font-size:1em;color:var(--focus)}
 .directory>a:hover span,.directory>a:hover:after{color:var(--text)}
 .directory>a:focus-visible{outline-offset:-1px}
-.directory .return{min-height:32px}
 #t2av .story{display:flex;flex-direction:column;justify-content:safe center}
 @media(min-width:901px){
   #t2av .story{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-content:safe center}
@@ -278,7 +271,6 @@ figcaption{gap:8px}
   .reverse-title{gap:8px;min-height:66px;padding:10px 0}
   .reverse-title h3{font-size:17px}
   .reverse-title h3 small{font-size:12px;line-height:1.35}
-  .return{padding-inline:9px;font-size:12px;gap:4px}
   .story{padding:13px 12px}
   .badge{display:none}
   .back-foot{min-height:45px;gap:9px}
@@ -287,14 +279,13 @@ figcaption{gap:8px}
   .directory .reverse-title{padding:0;min-height:36px}
 }
 @media(max-width:400px){
-  .return svg,.index-trigger svg,.directory>a span{display:none}
+  .index-trigger svg,.directory>a span{display:none}
   figcaption{letter-spacing:0;gap:7px}
   .back-foot .link:after{content:""}
   .reverse-title,.back-foot{margin-inline:11px}
   .back-foot .outgoing{gap:8px}
 }
 @media(max-width:355px){
-  .return{padding-inline:6px}
   .back-foot{gap:4px}
   .switch svg{display:none}
   .reverse-title h3{font-size:15px}
@@ -304,7 +295,7 @@ figcaption{gap:8px}
 .with-flips .business .back{border-radius:12px}
 @media(max-width:600px){.with-flips details .back{border-radius:18px}}
 .story.has-more{mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
-html:not(.with-flips) :is(.directory,.index-trigger,.switch,.return,.read-next,.reverse-title){display:none}
+html:not(.with-flips) :is(.directory,.index-trigger,.switch,.read-next,.reverse-title){display:none}
 .scope{display:inline-block}
 .scope:before{content:'·';margin-inline:.45em}
 @media(max-width:600px){.scope{display:block}.scope:before{content:none}}
@@ -335,8 +326,6 @@ html:not(.with-flips) :is(.directory,.index-trigger,.switch,.return,.read-next,.
 .foil>canvas{display:block;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .pass:after{box-shadow:inset 0 1px 1px #fff8}
 .with-flips .back .reverse-title,.with-flips .back .back-foot{border-color:#ffffff36}
-.with-flips .back .return{background:#0b0b137d;color:#f1f1f7}
-.with-flips .back .return:is(:hover,:focus-visible){background:#ececf3;color:var(--ink)}
 .directory>a{width:58%;margin-right:0;gap:3.3%;font-size:clamp(13px,3.48cqw,20px)}
 .directory>a span{font-size:clamp(11px,2.35cqw,13px)}
 .directory>a:hover{color:#fff;text-shadow:0 0 12px #e1e1ff66}
@@ -470,7 +459,7 @@ footer #feedback{top:100%}
   :root{--ink:#1c1c1c;--paper:white;--text:var(--ink);--note:#494949;--line:#b6b6b6}
   html,body{background:white;font-size:10.5pt;line-height:1.5}
   .wrap{width:100%;max-width:none}
-  header,.skip,.hint,.copy,#feedback,footer,.outgoing,.intro p,.kicker{display:none!important}
+  header,.skip,.copy,#feedback,footer,.outgoing,.intro p,.kicker{display:none!important}
   .hero{display:flex;align-items:center;justify-content:space-between;padding:0 0 8pt;gap:0;border-bottom:1px solid}
   .hero>div:first-child{display:flex;align-items:baseline;gap:13pt}
   h1{font-size:25pt;letter-spacing:.02em;margin:0}
@@ -618,15 +607,13 @@ footer #feedback{top:100%}
         </span>
         <span class="legend">
           <span class="dek">视频里杯子落地时，碎裂声能否恰好响起？我们用 <span class="measure">500</span> 条复杂指令，评测了 <span class="measure">11</span> 个文生音视频模型的音画同步、声音真实性与指令遵循能力。</span>
-          <span class="hint" aria-hidden="true"><span>翻面</span><span class="sign"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3M16 5h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3M12 3v18M2 12h6m-3-3 3 3-3 3"/></svg></span></span>
         </span>
       </summary>
-      <div class="more back" id="back-t2av">
+      <div class="more back" id="back-t2av" tabindex="0" role="group" aria-label="T2AV-Compass 科研详情，按回车翻回正面" aria-keyshortcuts="Enter Space Escape">
         <canvas class="relief" aria-hidden="true"></canvas><span class="lacquer foil" data-face="2" aria-hidden="true"></span>
         <div class="reverse-title">
           <span class="badge foil" aria-hidden="true">03</span>
           <h3>T2AV-Compass<small>ICML 2026 · 共同作者<span class="scope">500 条指令 · 11 个模型</span></small></h3>
-          <button type="button" class="return"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>翻回正面</button>
         </div>
         <div class="story" tabindex="0" role="region" aria-label="T2AV-Compass 详情">
         <p><b>评测集构建</b>对社区提示词与视频反向描述做语义去重和聚类采样，再用大模型改写。将主体、动作、环境和声音事件拆成可逐项核验的问题，为每条指令生成评测清单。</p>
@@ -704,7 +691,7 @@ footer #feedback{top:100%}
     front.tabIndex=turned?-1:0;
     if(!turned)front.removeAttribute('aria-hidden');
     if(changed){
-      if(turned && front.contains(active))(back.querySelector('.return')||back).focus({preventScroll:true});
+      if(turned && front.contains(active))back.focus({preventScroll:true});
       if(!turned && (back.contains(active)||active===back))front.focus({preventScroll:true});
       if(turned){
         const scroller=card.querySelector('.story');
@@ -736,30 +723,26 @@ footer #feedback{top:100%}
     for(const row of rows)scrollState(row.target.closest('.scene'));
   }):null;
   for(const card of cards){
-    const back=card.querySelector('.back'),returnButton=back.querySelector('.return');
+    const back=card.querySelector('.back');
     const story=card.querySelector('.story'),next=card.querySelector('.read-next');
     const close=()=>{turn(card,false);card.querySelector('.front').focus({preventScroll:true})};
-    if(returnButton){
-      returnButton.addEventListener('click',close);
-    }else{
-      // Let links, paging, text selection and scrolling keep their native behavior.
-      let start;
-      back.addEventListener('pointerdown',e=>{
-        start={x:e.clientX,y:e.clientY,scroll:story.scrollTop};
-      },{passive:true});
-      back.addEventListener('click',e=>{
-        if(e.target.closest('a,button')||e.defaultPrevented)return;
-        if(e.detail&&start&&(Math.hypot(e.clientX-start.x,e.clientY-start.y)>7||story.scrollTop!==start.scroll))return;
-        const selection=window.getSelection();
-        if(selection&&!selection.isCollapsed&&selection.containsNode(back,true))return;
-        close();
-      });
-      back.addEventListener('keydown',e=>{
-        if(e.target===back&&!e.repeat&&(e.key==='Enter'||e.key===' ')){
-          e.preventDefault();close();
-        }
-      });
-    }
+    // Let links, paging, text selection and scrolling keep their native behavior.
+    let start;
+    back.addEventListener('pointerdown',e=>{
+      start={x:e.clientX,y:e.clientY,scroll:story.scrollTop};
+    },{passive:true});
+    back.addEventListener('click',e=>{
+      if(e.target.closest('a,button')||e.defaultPrevented)return;
+      if(e.detail&&start&&(Math.hypot(e.clientX-start.x,e.clientY-start.y)>7||story.scrollTop!==start.scroll))return;
+      const selection=window.getSelection();
+      if(selection&&!selection.isCollapsed&&selection.containsNode(back,true))return;
+      close();
+    });
+    back.addEventListener('keydown',e=>{
+      if(e.target===back&&!e.repeat&&(e.key==='Enter'||e.key===' ')){
+        e.preventDefault();close();
+      }
+    });
     card.addEventListener('keydown',event=>{
       if(event.key==='Escape' && card.classList.contains('turned')){event.preventDefault();close()}
     });
