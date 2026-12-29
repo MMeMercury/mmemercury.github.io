@@ -47,7 +47,7 @@ header{min-height:80px;border-bottom:1px solid var(--line)}
 .print,.pass{border-radius:12px;box-shadow:inset 0 1px 0 #fff9,0 3px 7px #0004}
 .print{font-size:14px;font-weight:600;min-height:44px;padding:0 22px;gap:9px}
 .print svg,.email svg,.copy svg{width:17px;height:17px;flex:none}
-.hero{display:grid;grid-template-columns: .98fr 1.1fr;column-gap:6%;row-gap:22px;align-items:center;padding:clamp(50px,5.6vw,80px) 0}
+.hero{display:grid;grid-template-columns: .98fr 1.1fr;column-gap:6%;row-gap:22px;align-items:center;padding:clamp(46px,4.35vw,68px) 0}
 .hero>div:first-child{align-self:end}
 .kicker,h2 i,figcaption,.period,footer small{font:500 12px/1.4 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--note)}
 .kicker{gap:11px;letter-spacing:.12em}
@@ -71,33 +71,102 @@ h1{font:800 clamp(82px,8.25vw,116px)/1.04 var(--sans);letter-spacing:-.047em;mar
 figcaption{padding:0 3px;min-height:52px;letter-spacing:.06em}
 .switch{cursor:pointer;display:flex;gap:8px;letter-spacing:.04em}
 .specimen:hover,details:hover{border-color:#ffffff38}
-.panel{border-top:1px solid var(--line);padding-top:40px;margin-bottom:var(--gap)}
+.panel{border-top:1px solid var(--line);padding-top:32px;margin-bottom:var(--gap)}
 .heading{gap:16px;margin-bottom:22px}
 h2{font-size:30px;font-weight:700;line-height:1.25;letter-spacing:-.025em;display:flex;align-items:baseline;gap:17px}
 h2 i{letter-spacing:.19em}
-details,.bio{--pad:28px;background:var(--panel);border:1px solid var(--line);border-radius:20px;transition:border-color .18s}
-details+details{margin-top:16px}
-summary{display:grid;grid-template-columns:52px minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:center;gap:10px 24px;padding:var(--pad);list-style:none;border-radius:inherit}
+.plate,.etch{pointer-events:none;transform-origin:center;backface-visibility:hidden}
+@media(prefers-reduced-motion:reduce){.pass,.ticket{contain:paint;transform:translateZ(0)}}
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:22px}
+details,.bio{background:var(--panel);border:1px solid var(--line);border-radius:22px;transition:border-color .2s}
+details{min-width:0;container-type:inline-size;box-shadow:0 18px 40px -32px #000c}
+details[open]{border-color:#ffffff35}
+summary{display:block;container-type:inline-size;list-style:none;border-radius:inherit;padding:14px;touch-action:manipulation}
 summary::-webkit-details-marker{display:none}
 summary::marker{content:""}
-.mark{width:52px;height:52px;display:grid;place-items:center;align-self:start;grid-row:1/3;background:linear-gradient(145deg,#ffffff0e,#ffffff03);border:1px solid #ffffff21;border-radius:14px;color:#d9d9e4}
-.mark svg{width:26px;height:26px}
-.period{grid-column:3;grid-row:1;justify-content:end;letter-spacing:.035em;gap:9px;font-size:13px}
+.ticket{display:flex;flex-direction:column;justify-content:space-between;position:relative;border-radius:13px;
+  width:100%;min-height:210px;aspect-ratio:2.04;padding:5% 5.3%;text-align:left;line-height:1.25;
+  box-shadow:inset 0 0 0 1px #ffffff6b,0 1px 1px #0005}
+.ticket[data-edition="1"]{background:linear-gradient(146deg,#ccc6d5,#f3eaf0 34%,#c8c3cf 63%,#ece3f2)}
+.ticket[data-edition="2"]{background:linear-gradient(154deg,#bbb9c7,#e9f1ef 28%,#b9bfcd 56%,#ecebf2 78%,#b6b5c1)}
+.meta,.stock,.folio{display:flex;align-items:center}
+.meta,.period,.stock,.folio{font:600 clamp(11px,2.25cqw,13px)/1.3 var(--mono);font-variant-numeric:tabular-nums;color:inherit}
+.meta{gap:14px;position:relative}
+.folio{justify-content:center;letter-spacing:.02em;border:1px solid currentColor;border-radius:5px;min-width:2.25em;min-height:1.85em}
+.period{gap:9px;letter-spacing:.015em}
 .period span:first-of-type{height:1px;width:16px;background:currentColor}
-.summary-main{grid-column:2;grid-row:1/3}
-.identity{gap:6px 18px;flex-wrap:wrap;align-items:baseline}
-.company,h3{font-size:24px;line-height:1.28;letter-spacing:-.025em;font-weight:650}
-.role,.dek,.hint,.more p,.bio p,.bio dd{color:var(--note)}
-.role{font-size:14px}
-.dek{margin-top:10px;display:block;line-height:1.8;font-size:15px;max-width:44em;text-wrap:pretty}
-.measure{color:var(--text);font:600 15px var(--mono)}
+.identity{align-items:start;display:flex;flex-direction:column;gap:9px;position:relative}
+.company{font-weight:760;font-size:clamp(23px,6.22cqw,40px);line-height:1.1;letter-spacing:-.048em}
+.role{font-weight:550;font-size:clamp(13px,2.7cqw,16px);line-height:1.5;letter-spacing:.01em;max-width:58%;text-wrap:balance}
+#transwarp .company{letter-spacing:0}
+#transwarp .role{max-width:56%}
+.stock{position:relative;gap:12px;font-size:clamp(10px,1.95cqw,12px);letter-spacing:.14em}
+.stamp{height:1.38em;width:4.4em;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 2px,currentColor 2px 4px,transparent 4px 6px,currentColor 6px 7px,transparent 7px 10px,currentColor 10px 13px,transparent 13px 14px,currentColor 14px 15px,transparent 15px 17px)}
+.gridprint,.etch{position:absolute;pointer-events:none}
+.gridprint{inset:0;opacity:.32;background-image:radial-gradient(circle,#16151c 0 .65px,transparent .86px);background-size:9px 9px;mask-image:linear-gradient(90deg,transparent 23%,#000 90%)}
+.etch{height:auto;width:48.5%;right:.8%;top:50%;transform:translateY(-50%);color:var(--ink)}
+.legend{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 9px 6px}
+.dek{font-size:14px;line-height:1.84;text-wrap:pretty;color:#c5c4cf;max-width:47em}
 .unit{white-space:nowrap}
-.hint{grid-column:3;grid-row:2;justify-content:end;gap:9px;font-size:13px;align-self:end}
-.sign{font:400 21px/1 var(--mono)}
-.more{margin:0 16% 0 calc(var(--pad) + 76px);max-width:42em;border-top:1px solid var(--line);padding:22px 0 26px}
-.more p{line-height:1.85;font-size:15px;text-wrap:pretty}
+.measure{font:600 14px var(--mono);color:var(--text)}
+.hint{flex:none;font-size:12px;justify-content:end;color:var(--note);gap:8px}
+.sign{font:400 21px/1 var(--mono);width:35px;height:35px;border-radius:50%;border:1px solid #ffffff35;display:grid;place-content:center;color:var(--text);transition:background .18s,color .18s}
+summary:hover .sign,details[open] .sign,summary:focus-visible .sign{background:#e9e8f0;color:var(--ink)}
+.more{margin:0 23px;border-top:1px solid var(--line);padding:20px 0 23px}
+.more p{font-size:15px;line-height:1.85;color:#c4c3ce;text-wrap:pretty}
 .more p+p{margin-top:16px}
 .more b{color:var(--text);font-weight:600;margin-right:.75em}
+#t2av .ticket{aspect-ratio:auto;min-height:245px;height:23cqw;max-height:285px;padding:2.5% 3.2%}
+#t2av .etch{width:57%;right:0}
+#t2av .more{max-width:48em}
+h3{font-weight:650;line-height:1.28;letter-spacing:-.025em}
+.bio p,.bio dd{color:var(--note)}
+@media(min-width:901px){
+  #t2av .company{font-size:clamp(30px,4cqw,40px)}
+  @supports selector(details::details-content){
+    .deck{row-gap:12px;align-items:stretch}
+    .deck details{display:contents}
+    .deck summary{background:var(--panel);border:1px solid var(--line);border-radius:22px;transition:border-color .2s}
+    .deck details[open] summary,.deck summary:hover{border-color:#ffffff45}
+    .deck #fieldquantum summary{grid-area:1/1}
+    .deck #transwarp summary{grid-area:1/2}
+    .deck details[open]::details-content{grid-row:2;grid-column:1/-1}
+    .deck details:not([open])::details-content{display:none}
+    .deck:has(#fieldquantum[open] + #transwarp[open]) #fieldquantum::details-content{grid-column:1}
+    .deck:has(#fieldquantum[open] + #transwarp[open]) #transwarp::details-content{grid-column:2}
+    .deck .more{margin:0;border:1px solid var(--line);background:var(--panel);padding:26px;border-radius:20px;min-height:100%}
+    .deck:has(details:not([open])) .more p{display:grid;grid-template-columns:122px 1fr;max-width:66em;margin-inline:auto}
+    .deck:has(details:not([open])) .more .outgoing{padding-left:122px;max-width:61.875em;margin-inline:auto}
+    
+  }
+}
+@media(max-width:900px){
+  .deck{grid-template-columns:minmax(0,1fr);gap:18px}
+  .ticket{aspect-ratio:2.3}.etch{width:44%;right:2%}
+  .role{max-width:52%}
+  #t2av .ticket{aspect-ratio:2.3;height:auto;max-height:none;min-height:210px;padding:5% 5.3%}
+  #t2av .etch{width:59%;right:-15%}
+}
+@media(max-width:600px){
+  details{border-radius:18px}
+  summary{padding:10px}
+  .ticket,#t2av .ticket{min-height:165px;aspect-ratio:1.78;padding:5.3%;border-radius:11px}
+  .etch{width:47%;right:.8%} .meta{gap:10px}.period{gap:6px}.period span:first-of-type{width:10px}
+  .identity{gap:6px}.company{font-size:6.4cqw}.role{font-size:12px}
+  #transwarp .role{max-width:59%}
+  .stock{gap:8px;letter-spacing:.09em;font-size:10px}
+  .stamp{width:3.4em}
+  .legend{gap:12px;padding:14px 7px 6px}
+  .dek{line-height:1.8;font-size:14px}
+  .hint{font-size:0;gap:0}.sign{height:30px;width:30px;font-size:18px}
+  .more{margin:0 17px;padding-block:16px}
+  .more p{font-size:14px}
+}
+@media(max-width:374px){
+  .meta{gap:7px}.period{font-size:10px;gap:5px}
+  .role{font-size:11px}.company{font-size:6.15cqw}.stock{font-size:9px}
+  .stamp{width:2.6em}
+}
 .outgoing{gap:28px;margin-top:12px}
 .outgoing .link{font-size:14px;color:var(--focus)}
 .outgoing .link:after{content:" ↗"}
@@ -125,13 +194,7 @@ footer .mail{font:14px var(--mono)}
   .contact{margin-top:16px}
   .panel{padding-top:32px}
   details,.bio{--pad:22px}
-  summary{grid-template-columns:44px minmax(0,1fr) auto;column-gap:16px}
-  .mark{width:44px;height:44px;grid-row:1/2;border-radius:12px}.mark svg{width:22px}
-  .summary-main{display:contents}
-  .identity{grid-column:2/-1;grid-row:1}.company{font-size:22px}
-  .dek{grid-column:1/-1;grid-row:2;margin-top:3px}
-  .period{grid-column:1/3;grid-row:3;justify-content:start}.hint{grid-row:3}
-  .more{margin:0 var(--pad)}.bio{grid-template-columns:1fr;gap:32px}.bio dl div{display:grid}
+.bio{grid-template-columns:1fr;gap:32px}.bio dl div{display:grid}
 }
 @media(max-width:600px){
   :root{--gutter:24px}
@@ -151,10 +214,7 @@ footer .mail{font:14px var(--mono)}
   .pass{border-radius:10px}figcaption{font-size:11px;min-height:41px}
   .heading{gap:8px;margin-bottom:16px}
   h2{font-size:23px;gap:12px}h2 i{font-size:11px;letter-spacing:.12em}
-  .toggle-all{font-size:13px}details,.bio{--pad:18px;border-radius:16px}
-  .company{font-size:21px}.role{font-size:13px}.identity{display:grid;gap:3px}
-  .mark{margin-top:2px}
-  .period,.hint{font-size:12px}
+  .toggle-all{font-size:13px}
   .bio{padding:22px;gap:28px}.bio h3{font-size:21px}
   .bio dl div{display:block}
   footer .wrap{display:grid;grid-template-columns:1fr auto;gap:14px}
@@ -169,6 +229,7 @@ footer .mail{font:14px var(--mono)}
   .intro{display:contents}.hero .contact{display:flex}.heading,.identity,.period{display:flex;align-items:baseline}
   .email{color:#1c1c1c}.summary-main,.dek{display:block}.hero .intro .contact{margin-left:auto}
   body{font-family:Arial,"PingFang SC",sans-serif}.subtitle{font-family:Georgia,serif;font-style:italic}
+  .ticket,.meta,.legend,.deck{display:contents}.etch,.folio,.stock,.tech,.gridprint,.seal{display:none!important}
   .more b{margin-right:.7em}.period,.identity{align-items:center}.role{font-weight:400}h1,h2,h3,.company{font-weight:600}
   summary{list-style:none}summary::-webkit-details-marker{display:none}
 
@@ -259,14 +320,20 @@ footer .mail{font:14px var(--mono)}
       <h2 id="work-title">实习经历 <i lang="en">Experience</i></h2>
       <button type="button" class="toggle-all link" aria-controls="fieldquantum transwarp" hidden>展开全部</button>
     </div>
+    <div class="deck">
     <details id="fieldquantum">
-      <summary><span aria-hidden="true" class="mark"><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6zM10 10h4v4h-4zM9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></svg></span>
-        <span class="period"><time datetime="2026-10">2026.10</time><span aria-label="至"></span><span class="now">至今</span></span>
-        <span class="summary-main">
+      <summary>
+        <span class="ticket foil" data-edition="0">
+          <span class="gridprint" aria-hidden="true"></span>
+          <svg class="etch" viewBox="0 0 320 320" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></svg>
+          <span class="meta"><span class="folio" aria-hidden="true">01</span><span class="period"><time datetime="2026-10">2026.10</time><span aria-label="至"></span><span class="now">至今</span></span></span>
           <span class="identity"><span role="heading" aria-level="3" class="company" lang="en">FieldQuantum</span><span class="role">GPU 调度平台研发</span></span>
-          <span class="dek">从零搭建 GPU 调度平台，独立负责需求分析、架构设计、全栈开发与生产部署。统一管理 <span class="unit"><span class="measure">496</span> 张 GPU</span> 和 <span class="unit"><span class="measure">16</span> 张 DCU</span>，覆盖五个训练资源池。</span>
+          <span class="stock" aria-hidden="true"><span class="stamp"></span>GPU CLUSTER</span>
         </span>
-        <span class="hint" aria-hidden="true"><span class="closed">展开</span><span class="opened">收起</span><span class="sign closed">+</span><span class="sign opened">−</span></span>
+        <span class="legend">
+          <span class="dek">从零独立设计、开发并上线 GPU 调度平台，统一管理 <span class="unit"><span class="measure">496</span> 张 GPU</span> 和 <span class="unit"><span class="measure">16</span> 张 DCU</span>，覆盖五个训练资源池。</span>
+          <span class="hint" aria-hidden="true"><span class="closed">展开</span><span class="opened">收起</span><span class="sign closed">+</span><span class="sign opened">−</span></span>
+        </span>
       </summary>
       <div class="more">
         <p><b>跨集群训练</b>封装 Slurm 和云厂商 API，为腾讯云 TI-ONE、阿里云、京沪 V100 和神威 A100 五个资源池提供统一的预检与提交接口。在 TI-ONE 上用 torchrun 完成双机训练、跨节点求和校验和结果下载。</p>
@@ -278,13 +345,18 @@ footer .mail{font:14px var(--mono)}
       </div>
     </details>
     <details id="transwarp">
-      <summary><span aria-hidden="true" class="mark"><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span>
-        <span class="period"><time datetime="2026-04">2026.04</time><span aria-label="至"></span><time datetime="2026-06">2026.06</time></span>
-        <span class="summary-main">
-          <span class="identity"><span role="heading" aria-level="3" class="company">星环科技</span><span class="role">FinAgents-RCA 金融多智能体平台研发</span></span>
-          <span class="dek">开发金融异常调查系统，编排多个智能体并行取证，供风控人员复核。为长任务实现检查点恢复，并追踪工具调用。</span>
+      <summary>
+        <span class="ticket foil" data-edition="1">
+          <span class="gridprint" aria-hidden="true"></span>
+          <svg class="etch" viewBox="0 0 320 320" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></svg>
+          <span class="meta"><span class="folio" aria-hidden="true">02</span><span class="period"><time datetime="2026-04">2026.04</time><span aria-label="至"></span><time datetime="2026-06">2026.06</time></span></span>
+          <span class="identity"><span role="heading" aria-level="3" class="company">星环科技</span><span class="role">FinAgents-RCA<br class="screen"> 金融多智能体平台研发</span></span>
+          <span class="stock" aria-hidden="true"><span class="stamp"></span>MULTI-AGENT</span>
         </span>
-        <span class="hint" aria-hidden="true"><span class="closed">展开</span><span class="opened">收起</span><span class="sign closed">+</span><span class="sign opened">−</span></span>
+        <span class="legend">
+          <span class="dek">开发金融异常调查系统，编排多个智能体并行取证，供风控人员复核。为长任务实现检查点恢复，并追踪工具调用。</span>
+          <span class="hint" aria-hidden="true"><span class="closed">展开</span><span class="opened">收起</span><span class="sign closed">+</span><span class="sign opened">−</span></span>
+        </span>
       </summary>
       <div class="more">
         <p><b>工作流编排</b>用 LangGraph 编排财务分析、新闻调查与异常对账。各智能体通过 Redis 共享中间状态，任务、证据和检查点写入 PostgreSQL，中断后可从检查点继续执行。</p>
@@ -292,18 +364,24 @@ footer .mail{font:14px var(--mono)}
         <p><b>行情服务</b>将行情快照异步批量写入 MySQL，缓存行情页与资产总览的高频查询。缓存命中时接口在毫秒级响应，外部行情源异常时返回最近一次有效快照。</p>
       </div>
     </details>
+    </div>
   </section>
 
   <section class="panel" id="research" aria-labelledby="research-title">
     <div class="heading"><h2 id="research-title">科研成果 <i lang="en">Research</i></h2></div>
     <details id="t2av">
-      <summary><span aria-hidden="true" class="mark"><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11v2m4-7v12m4-15v18m4-13v8m4-11v14m4-9v4"/></svg></span>
-        <span class="period"><time datetime="2025-11">2025.11</time><span aria-label="至"></span><time datetime="2026-07">2026.07</time></span>
-        <span class="summary-main">
+      <summary>
+        <span class="ticket foil" data-edition="2">
+          <span class="gridprint" aria-hidden="true"></span>
+          <svg class="etch" viewBox="0 0 320 320" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></svg>
+          <span class="meta"><span class="folio" aria-hidden="true">03</span><span class="period"><time datetime="2025-11">2025.11</time><span aria-label="至"></span><time datetime="2026-07">2026.07</time></span></span>
           <span class="identity"><span role="heading" aria-level="3" class="company" lang="en">T2AV-Compass</span><span class="role">ICML 2026 · 共同作者</span></span>
-          <span class="dek">视频里杯子落地时，碎裂声能否恰好响起？我们用 <span class="measure">500</span> 条复杂指令，评测了 <span class="measure">11</span> 个文生音视频模型的音画同步、声音真实性与指令遵循能力。</span>
+          <span class="stock" aria-hidden="true"><span class="stamp"></span>AUDIO + VIDEO</span>
         </span>
-        <span class="hint" aria-hidden="true"><span class="closed">展开</span><span class="opened">收起</span><span class="sign closed">+</span><span class="sign opened">−</span></span>
+        <span class="legend">
+          <span class="dek">视频里杯子落地时，碎裂声能否恰好响起？我们用 <span class="measure">500</span> 条复杂指令，评测了 <span class="measure">11</span> 个文生音视频模型的音画同步、声音真实性与指令遵循能力。</span>
+          <span class="hint" aria-hidden="true"><span class="closed">展开</span><span class="opened">收起</span><span class="sign closed">+</span><span class="sign opened">−</span></span>
+        </span>
       </summary>
       <div class="more">
         <p><b>评测集构建</b>对社区提示词与视频反向描述做语义去重和聚类采样，再用大模型改写。将主体、动作、环境和声音事件拆成可逐项核验的问题，为每条指令生成评测清单。</p>
@@ -449,10 +527,123 @@ footer .mail{font:14px var(--mono)}
   }
   document.querySelector('#bars').setAttribute('d',bar);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  // Each edition has its own engraved vector plate. The underlying film shares the lamp.
+  function drawPlates(){
+    const [chip,orb,signal]=document.querySelectorAll('.etch');
+    const num=x=>Math.round(x*10)/10;
+    function line(d,width=1,opacity=1,fill='none'){
+      return '<path d="'+d+'" stroke-width="'+width+'" opacity="'+opacity+'" fill="'+fill+'"/>';
+    }
+    function dot(x,y,r,fill='currentColor',width=1){
+      return '<circle cx="'+num(x)+'" cy="'+num(y)+'" r="'+r+'" fill="'+fill+'" stroke-width="'+width+'"/>';
+    }
+    const tick=(x,y,r=5)=>line('M'+(x-r)+' '+y+'h'+(2*r)+'M'+x+' '+(y-r)+'v'+(2*r),1.25);
+    const corners=tick(42,42)+tick(278,42)+tick(42,278)+tick(278,278);
+    // Compute: three isometric layers, with etched buses and via pads.
+    const pt=(x,y)=>num(x)+' '+num(y);
+    let layers='',buses='';
+    for(const vx of [-1,1])for(const vy of [-1,1]){
+      for(let row=0;row<8;row++){
+        const x=20+row*8.2, y=49-row*4.1;
+        const ext=20+7*(row%4);
+        const endY=vy===1?y+.5*ext+16:y+.5*ext+26;
+        layers+=line('M'+pt(x,y)+'l'+ext+' '+ext/2+'V'+num(endY)+'l8 4',1.1,.82);
+        layers+=dot(x+ext+8,endY+4,2.1,'none',1.15);
+      }
+      buses+='<g transform="translate(160 '+(vy<0?111:200)+') scale('+vx+' '+vy+')">'+layers+'</g>';
+      layers='';
+    }
+    layers=buses;
+    function slice(y,w,h,n,top){
+      const half=w*.5;
+      let plate=line('M-'+w+' 0L0 -'+half+' '+w+' 0 0 '+half+'Z',2.3,1,'#ffffff25');
+      plate+=line('M-'+w+' 0L0 '+half+' '+w+' 0v'+h+'L0 '+(half+h)+' -'+w+' '+h+'Z',1.8,1,'currentColor');
+      for(let j=0;j<2;j++){
+        const dir=j?1:-1;
+        for(let k=2;k<w;k+=4.6)plate+='<path d="M'+pt(dir*k,half-k/2+1.3)+'v'+(h-2.5)+'" stroke="#eaeaf1" stroke-width="'+(j?1.6:.7)+'"/>';
+      }
+      if(top){
+        for(let i=0;i<4;i++){
+          const l=w-6-i*3.4;
+          plate+=line('M-'+num(l)+' 0L0 -'+num(l/2)+' '+num(l)+' 0 0 '+num(l/2)+'Z',.9);
+        }
+        let dies='';
+        for(let i=-2;i<2;i++)for(let j=-2;j<2;j++){
+          const m=i*16+1.5,b=j*16+1.5;
+          dies+=line('M'+pt(m,b)+'h13v13h-13Z',.8,1,'currentColor');
+          for(let k=3;k<13;k+=3)dies+='<path d="M'+pt(m+1,b+k)+'h11" stroke-width=".6" stroke="#e7e6eb"/>';
+        }
+        plate+='<g transform="matrix(1 .5 -1 .5 0 0)">'+dies+'</g>';
+      }else{
+        for(let k=1;k<n;k++){
+          const t=k*w/n;
+          plate+=line('M'+pt(-w+t,t/2)+'l'+w+' -'+half+'M'+pt(w-t,t/2)+'l-'+w+' -'+half,.85,.65);
+        }
+      }
+      return '<g transform="translate(160 '+y+')">'+plate+'</g>';
+    }
+    function vias(y0,y1,w){
+      let d='';
+      for(let i=0;i<=12;i++){
+        const x=(i-6)*w/6,yy=(w-Math.abs(x))/2;
+        d+='M'+pt(x,yy+y0)+'V'+num(yy+y1);
+      }
+      return '<g transform="translate(160 0)">'+line(d,.9,.8)+'</g>';
+    }
+    chip.innerHTML=corners+layers+slice(203,101,12,12,false)+vias(162,198,83)+slice(157,93,9,11,false)+vias(116,150,77)+slice(110,82,19,0,true);
+    // A globe of connected agents on three inclined orbits.
+    let wire='',orbits='',satellites='';
+    for(let k=-8;k<=8;k++){
+      const angle=k*Math.PI/18;
+      const y=87*sin(angle),w=87*cos(angle);
+      wire+='<ellipse cy="'+num(y*.953)+'" rx="'+num(w)+'" ry="'+num(w*.3)+'" stroke-width=".92"/>';
+    }
+    for(let j=0;j<18;j++){
+      let meridian='';
+      for(let i=0;i<=80;i++){
+        const t=i*TAU/80,a=j*Math.PI/18;
+        meridian+=(i?'L':'M')+pt(87*cos(a)*sin(t),87*(.953*cos(t)+.3*sin(a)*sin(t)));
+      }
+      wire+=line(meridian,.97);
+    }
+    for(const [index,angle] of [-28,32,91].entries()){
+      const a=angle*TAU/360;
+      const rotated='<g transform="rotate('+angle+')">';
+      orbits+=rotated+'<ellipse rx="141" ry="55" stroke-width="1.65"/><ellipse rx="136" ry="50" stroke-width=".6"/></g>';
+      for(const t of [index*.32+.14,index*.23+3.28]){
+        const x=141*cos(t),y=55*sin(t);
+        satellites+='<g transform="translate('+pt(x*cos(a)-y*sin(a),x*sin(a)+y*cos(a))+')">'+dot(0,0,9,'currentColor')+'<path d="M-5 0a5 5 0 0 1 5 -5" stroke="#f6f5ff" stroke-width="1.8" stroke-linecap="round"/></g>';
+      }
+    }
+    orb.innerHTML=corners+'<g transform="translate(160 160)">'+orbits+'<g transform="rotate(-22)">'+dot(0,0,87,'none',2.4)+wire+'</g>'+satellites+'</g>';
+    // Audio and video: a pair of phase-shifted contour families with time marks.
+    signal.setAttribute('viewBox','0 0 720 280');
+    let wave='';
+    for(let i=0;i<=52;i++){
+      const f=i/52;
+      let d='';
+      for(let k=0;k<=180;k++){
+        const t=k/180,x=t*720;
+        const env=sin(t*Math.PI)**1.3;
+        const y=140+(f-.5)*(8+115*env)+env*(sin(16*t+3.8*f)*63+sin(27*t-2.6*f)*28);
+        d+=(k?'L':'M')+pt(x,y);
+      }
+      wave+=line(d,1.1,.9);
+    }
+    for(let i=0;i<=76;i++){
+      const x=55+i*8;
+      wave+=line('M'+x+' 246v-'+(i%5===0?11:4),1,.7);
+    }
+    signal.innerHTML=wave+tick(55,38)+tick(663,38)+line('M55 140H665',.65,.65);
+  }
+  drawPlates();
+
   const surfaces=Array.from(document.querySelectorAll('.foil'),el=>{
     const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');
     el.prepend(canvas);
-    return {el,canvas,ctx:canvas.getContext('2d'),kind:el===pass?0:el.matches('.print')?1:2,bend:0,v:0,held:false};
+    const edition=Number(el.dataset.edition);
+    const kind=Number.isInteger(edition)?3+edition:(el===pass?0:el.matches('.print')?1:2);
+    return {el,canvas,ctx:canvas.getContext('2d'),kind,bend:0,v:0,held:false};
   });
   const surface=surfaces.find(s=>s.kind===0);
   const sheet=document.createElement('canvas');
@@ -507,6 +698,18 @@ footer .mail{font:14px var(--mono)}
         float seed=hash(floor(grid)+step(1.,f.x+f.y)*.45);
         angle=seed*6.283;stripe+=seed*.16;
       }
+      // Separate engraving axes for the three plates, illuminated by the same lamp.
+      if(kind==3){
+        angle=.54+.085*sin(uv.y*5.+uv.x*3.);
+        stripe=uv.x*1.1+uv.y*.72+.035*sin(uv.y*5.-uv.x*6.);
+      }else if(kind==4){
+        vec2 radial=vec2(2.0*(uv.x-.78),uv.y-.47);
+        angle=atan(radial.y,radial.x)+1.24;
+        stripe=length(radial)*.91+.13*sin(angle*3.);
+      }else if(kind==5){
+        angle=.87+.24*sin(uv.x*9.+uv.y*3.3);
+        stripe=.9*uv.y+.19*sin(uv.x*10.+uv.y*2.3)+.22*uv.x;
+      }
       float phase=stripe*7.5+.53*sin(v.x*4.+v.y*1.2);
       vec2 slope=vec2(.1*sin(phase+v.x*2.),.14*cos(phase));
       slope+=vec2(1.8*q.x,1.65*q.y)*tan(tilt);
@@ -520,6 +723,11 @@ footer .mail{font:14px var(--mono)}
       float base=.755+.091*cos(phase)+.055*sin(phase*2.15+.7)+.103*s+.095*glow;
       if(kind==1)base=.835+.067*cos(phase)+.06*s;
       if(kind==2)base=.62+.12*cos(phase)+.13*s;
+      if(kind>=3){
+        // The left side carries ink, with softer relief and a brighter base.
+        float relief=smoothstep(.14,.71,uv.x);
+        base=mix(.827+.039*cos(phase),base,relief)+.014*sin(uv.y*240.+uv.x*8.);
+      }
       float grain=(tex-.5)*.054;
       base+=grain+.009*sin(3.14159*(xy.y*1.2+xy.x*.33));
       vec3 silver=clamp(vec3(base)+vec3(.002,.001,.047),.24,.985);
@@ -528,6 +736,12 @@ footer .mail{font:14px var(--mono)}
         // The printed name, edition and barcode have a quieter silver underlay.
         strength*=.24+.76*smoothstep(.0,.25,min(length((uv-vec2(.10,.83))*vec2(1.1,1.)),length(uv-vec2(.9,.90))));
         strength*=.33+.67*smoothstep(.03,.33,uv.y);
+      }
+      if(kind>=3){
+        strength*=.47+.66*smoothstep(.12,.75,uv.x);
+        if(kind==3)silver+=vec3(-.028,.022,.036);
+        if(kind==4)silver+=vec3(.035,-.012,.016);
+        if(kind==5)silver+=vec3(-.026,.027,.008);
       }
       float peak=max(spec.r,max(spec.g,spec.b));
       vec3 chroma=clamp(.5+strength*(spec-.47*peak),0.,1.);
@@ -573,7 +787,7 @@ footer .mail{font:14px var(--mono)}
   function fallback(s,x,y){
     const {width:w,height:h}=s.box,style=s.el.style;
     style.setProperty('--x',x+'px');style.setProperty('--y',y+'px');
-    const variety=s===surface?mode:0;
+    const variety=s===surface?mode:Math.max(0,s.kind-3);
     function strip(angle,weight){
       const dx=cos(angle),dy=sin(angle),range=Math.abs(dx*w)+Math.abs(dy*h),stops=[];
       for(let i=0;i<=32;i++){
@@ -600,7 +814,8 @@ footer .mail{font:14px var(--mono)}
     for(const s of surfaces)s.box=s.el.getBoundingClientRect();
     let maxWidth=1,maxHeight=1;
     for(const {canvas,box} of surfaces){
-      const w=Math.max(1,round(box.width*scale)),h=Math.max(1,round(box.height*scale));
+      const ratio=Math.min(scale,1152/Math.max(1,box.width));
+      const w=Math.max(1,round(box.width*ratio)),h=Math.max(1,round(box.height*ratio));
       if(canvas.width!==w)canvas.width=w;
       if(canvas.height!==h)canvas.height=h;
       maxWidth=Math.max(maxWidth,w);maxHeight=Math.max(maxHeight,h);
@@ -615,14 +830,15 @@ footer .mail{font:14px var(--mono)}
     const [px,py]=(!target||reduced.matches)?[ref.left+ref.width*.22,ref.top+ref.height*.13]:target;
     for(const s of surfaces){
       const {box}=s;
-      if(box.bottom<0||box.top>innerHeight||box.width===0)continue;
+      if(box.width===0 || (s.previous && (box.bottom<0 || box.top>innerHeight)))continue;
       const goal=s.held ? .244346 : 0;
       if(reduced.matches){s.bend=0;s.v=0}
       else if(Math.abs(goal-s.bend)>.0002||Math.abs(s.v)>.002){
         s.v+=(320*(goal-s.bend)-2*.32*Math.sqrt(320)*s.v)*dt;
         s.bend=Math.max(-.244346,Math.min(.244346,s.bend+s.v*dt));invalidate();
       }else{s.bend=goal;s.v=0}
-      const x=px-box.left,y=py-box.top;
+      const x=reduced.matches?Math.round(px-box.left):px-box.left;
+      const y=reduced.matches?Math.round(py-box.top):py-box.top;
       // Identical light and surface normals need no redraw, including reduced motion.
       const key=[box.width,box.height,s.canvas.width,s.canvas.height,x,y,s.bend,s.kind===0?mode:0,webgl].join('/');
       if(s.previous===key)continue;
@@ -631,6 +847,14 @@ footer .mail{font:14px var(--mono)}
     }
   }
   function resize(){dirty=true;invalidate()}
+  // A fragment link should still align the heading when details uses display:contents.
+  function alignEntry(){
+    const item=document.getElementById(location.hash.slice(1));
+    if(item instanceof HTMLDetailsElement && !item.getClientRects().length)
+      item.querySelector('summary').scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange',alignEntry);
+  if(location.hash)requestAnimationFrame(alignEntry);
   function init(){
     try{webgl=setup()}catch(e){webgl=false;console.warn('Silver foil:',e.message)}
     for(const s of surfaces)s.previous=null;
@@ -643,14 +867,17 @@ footer .mail{font:14px var(--mono)}
     invalidate();
   });
   sheet.addEventListener('webglcontextrestored',init);
-  const pointer=event=>{if(!reduced.matches && (!surface.box || surface.box.bottom>0)){target=[event.clientX,event.clientY];invalidate()}};
+  const pointer=event=>{if(!reduced.matches && surfaces.some(s=>!s.box || (s.box.bottom>0 && s.box.top<innerHeight))){target=[event.clientX,event.clientY];invalidate()}};
   const release=()=>{if(surfaces.some(s=>s.held)){surfaces.forEach(s=>s.held=false);invalidate()}};
-  for(const s of surfaces.filter(s=>s.el.tagName==='BUTTON')){
-    const press=()=>{s.held=true;invalidate()};
-    s.el.addEventListener('pointerdown',press);
-    s.el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')press()});
-    s.el.addEventListener('blur',release);
+  for(const s of surfaces){
+    const control=s.el.closest('button,summary');
+    if(!control)continue;
+    const press=()=>{if(!reduced.matches){s.held=true;invalidate()}};
+    control.addEventListener('pointerdown',press);
+    control.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')press()});
+    control.addEventListener('blur',release);
   }
+  document.querySelectorAll('details').forEach(item=>item.addEventListener('toggle',resize));
   pass.addEventListener('click',()=>{mode=(mode+1)%3;engrave();invalidate()});
   document.querySelector('.switch').addEventListener('click',()=>pass.click());
   for(const event of ['pointerup','pointercancel','keyup','blur'])window.addEventListener(event,release);
@@ -660,7 +887,11 @@ footer .mail{font:14px var(--mono)}
   window.addEventListener('scroll',resize,{passive:true});
   window.addEventListener('resize',resize);
   window.addEventListener('afterprint',resize);
-  if('ResizeObserver' in window)new ResizeObserver(resize).observe(pass);
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(resize);
+    for(const s of surfaces)observer.observe(s.el);
+    observer.observe(document.body);
+  }
   const motionChange=()=>{target=null;invalidate()};
   if(reduced.addEventListener)reduced.addEventListener('change',motionChange);
   else reduced.addListener(motionChange);
