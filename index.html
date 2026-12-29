@@ -123,22 +123,6 @@ h3{font-weight:650;line-height:1.28;letter-spacing:-.025em}
 .bio p,.bio dd{color:var(--note)}
 @media(min-width:901px){
   #t2av .company{font-size:clamp(30px,4cqw,40px)}
-  @supports selector(details::details-content){
-    .deck{row-gap:12px;align-items:stretch}
-    .deck details{display:contents}
-    .deck summary{background:var(--panel);border:1px solid var(--line);border-radius:22px;transition:border-color .2s}
-    .deck details[open] summary,.deck summary:hover{border-color:#ffffff45}
-    .deck #fieldquantum summary{grid-area:1/1}
-    .deck #transwarp summary{grid-area:1/2}
-    .deck details[open]::details-content{grid-row:2;grid-column:1/-1}
-    .deck details:not([open])::details-content{display:none}
-    .deck:has(#fieldquantum[open] + #transwarp[open]) #fieldquantum::details-content{grid-column:1}
-    .deck:has(#fieldquantum[open] + #transwarp[open]) #transwarp::details-content{grid-column:2}
-    .deck .more{margin:0;border:1px solid var(--line);background:var(--panel);padding:26px;border-radius:20px;min-height:100%}
-    .deck:has(details:not([open])) .more p{display:grid;grid-template-columns:122px 1fr;max-width:66em;margin-inline:auto}
-    .deck:has(details:not([open])) .more .outgoing{padding-left:122px;max-width:61.875em;margin-inline:auto}
-    
-  }
 }
 @media(max-width:900px){
   .deck{grid-template-columns:minmax(0,1fr);gap:18px}
@@ -221,10 +205,117 @@ footer .mail{font:14px var(--mono)}
   footer .mail{grid-row:1;grid-column:1/-1;justify-self:start}
 }
 @media(max-width:374px){.email svg,.copy svg{display:none}.contact{gap:9px}h2 i{display:none}.period{gap:6px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Independent, co-located faces share the same projection and timing. */
+.business{position:relative;container-type:inline-size;border-radius:12px}
+.index-trigger,.switch,.return,.read-next{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;white-space:nowrap}
+.index-trigger,.switch{min-height:44px}
+.index-trigger:hover,.switch:hover,.read-next:hover{color:var(--text)}
+figcaption{gap:8px}
+#material{margin-right:auto}
+.scene{position:relative;--lens:1800px;--duration:700ms;--turn:cubic-bezier(.45,.05,.22,1)}
+#t2av{--lens:3000px}
+.with-flips details{box-shadow:none;border:0;background:transparent;align-self:stretch}
+.with-flips details::details-content{display:contents;content-visibility:visible}
+.with-flips summary,.back{background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 40px -32px #000c}
+.with-flips summary{height:100%}
+.with-flips summary:hover{border-color:#ffffff45}
+.front,.back{
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  transform-origin:center;transform:perspective(var(--lens)) rotateY(0deg);
+  transition:transform var(--duration) var(--turn),border-color .2s;
+}
+.with-flips .back{
+  position:absolute;inset:0;margin:0!important;max-width:none!important;
+  transform:perspective(var(--lens)) rotateY(180deg);
+  display:flex;flex-direction:column;overflow:hidden;pointer-events:none;
+  padding:0;border-radius:22px;min-width:0;box-shadow:inset 0 1px #ffffff14,0 18px 40px -32px #000c;
+  border-color:#ffffff32;background:linear-gradient(135deg,#1e2029,var(--panel) 54%);
+}
+.with-flips #transwarp .back{background:linear-gradient(135deg,#27212b,var(--panel) 54%)}
+.with-flips #t2av .back{background:linear-gradient(135deg,#19272b,var(--panel) 54%)}
+.with-flips .turned .front{transform:perspective(var(--lens)) rotateY(-180deg);pointer-events:none}
+.with-flips .turned .back{transform:perspective(var(--lens)) rotateY(0deg);pointer-events:auto}
+.front:after,.back:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;border-radius:inherit;
+  background:linear-gradient(104deg,transparent 20%,#fff4 42%,#fff9 49%,#c5e4ff55 54%,transparent 72%);
+}
+@keyframes sweep{0%,100%{opacity:0;background-position:100% 50%}42%{opacity:.55}100%{background-position:0% 50%}}
+.scene.moving .front:after,.scene.moving .back:after{background-size:260% 100%;animation:sweep var(--duration) ease-in-out}
+.scene.moving .back:after{animation-direction:reverse}
+.reverse-title,.back-foot{display:flex;align-items:center;gap:12px;flex:none;margin-inline:22px}
+.reverse-title{min-height:80px;padding:12px 0;border-bottom:1px solid #ffffff21}
+.reverse-title h3{font-size:21px;line-height:1.24;letter-spacing:-.025em}
+.reverse-title small{font:400 13px/1.4 var(--sans);margin-top:4px;display:block;color:#babac8;letter-spacing:.01em}
+.return{margin-left:auto;font-weight:550;font-size:13px;color:#e7e7f2;border:1px solid #ffffff38;border-radius:11px;padding:0 12px}
+.return:hover,.return:focus-visible{background:#e9e8f0;color:var(--ink)}
+.badge{font:600 14px/1 var(--mono);padding:10px 9px;border-radius:8px;background:linear-gradient(145deg,#aaaab6,#f4f3fa 47%,#bdbdcb);color:var(--ink)}
+.story{min-height:0;flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#8a8997 transparent;
+  padding:15px 20px;margin-inline:3px;touch-action:pan-y pinch-zoom}
+.story:focus-visible{outline-offset:-3px}
+.story p{font-size:14px;line-height:1.73;color:#d2d2dc;text-wrap:pretty}
+.story p+p{margin-top:12px}
+.story b{color:var(--text);font-weight:650}
+.back-foot{border-top:1px solid var(--line);min-height:49px;justify-content:space-between}
+.back-foot:has(.read-next[hidden]:only-child){display:none}
+.back-foot .outgoing{margin:0;gap:20px}
+.read-next{color:var(--note);font-size:13px;margin-left:auto;min-height:44px}
+.directory .reverse-title{min-height:0;height:27%;padding:2px 0}
+.directory strong{font-size:clamp(16px,5.4cqw,26px);letter-spacing:-.05em}
+.directory small{display:inline;font:500 12px var(--mono);letter-spacing:.08em;color:var(--note)}
+.directory>a{flex:1;display:flex;align-items:center;gap:4%;margin-inline:22px;font-size:clamp(14px,4.4cqw,21px);font-weight:650;letter-spacing:-.025em}
+.directory>a+a{border-top:1px solid var(--line)}
+.directory>a span{margin-left:auto;font:400 13px var(--sans);color:var(--note)}
+.directory>a:after{content:"↗";font-size:1em;color:var(--focus)}
+.directory>a:hover span,.directory>a:hover:after{color:var(--text)}
+.directory>a:focus-visible{outline-offset:-1px}
+.directory .return{min-height:32px}
+#t2av .story{display:flex;flex-direction:column;justify-content:safe center}
+@media(min-width:901px){
+  #t2av .story{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-content:safe center}
+  #t2av .story p{margin:0;font-size:15px;line-height:1.85}
+  #t2av .story b{display:block;font-size:17px;margin-bottom:6px}
+}
+@media(max-width:600px),(min-width:901px) and (max-width:1080px){
+  .reverse-title,.back-foot,.directory>a{margin-inline:14px}
+  .reverse-title{gap:8px;min-height:66px;padding:10px 0}
+  .reverse-title h3{font-size:17px}
+  .reverse-title h3 small{font-size:12px;line-height:1.35}
+  .return{padding-inline:9px;font-size:12px;gap:4px}
+  .story{padding:13px 12px}
+  .badge{display:none}
+  .back-foot{min-height:45px;gap:9px}
+  .back-foot .outgoing{gap:12px}
+  .back-foot .link,.read-next,.directory>a span{font-size:12px}
+  .directory .reverse-title{padding:0;min-height:36px}
+}
+@media(max-width:400px){
+  .return svg,.index-trigger svg,.directory>a span{display:none}
+  figcaption{letter-spacing:0;gap:7px}
+  .back-foot .link:after{content:""}
+  .reverse-title,.back-foot{margin-inline:11px}
+  .back-foot .outgoing{gap:8px}
+}
+@media(max-width:355px){
+  .return{padding-inline:6px}
+  .back-foot{gap:4px}
+  .switch svg{display:none}
+  .reverse-title h3{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.front,.back{transition:none!important}}
+
+.with-flips .business .back{border-radius:12px}
+@media(max-width:600px){.with-flips details .back{border-radius:18px}}
+.story.has-more{mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
+html:not(.with-flips) :is(.directory,.index-trigger,.switch,.return,.read-next,.reverse-title){display:none}
+.scope{display:inline-block}
+.scope:before{content:'·';margin-inline:.45em}
+@media(max-width:600px){.scope{display:block}.scope:before{content:none}}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 }
 @page{size:A4;margin:12mm 15mm}
 @media print{
+  .reverse-title,.back-foot{display:none!important}.story{display:block}
   .specimen,.flare,.contact svg,.crest,.mark,.graphic,.foil canvas{display:none!important}
   .intro{display:contents}.hero .contact{display:flex}.heading,.identity,.period{display:flex;align-items:baseline}
   .email{color:#1c1c1c}.summary-main,.dek{display:block}.hero .intro .contact{margin-left:auto}
@@ -291,7 +382,7 @@ footer .mail{font:14px var(--mono)}
       </div>
     </div>
     <figure class="specimen">
-      <button type="button" class="pass foil" aria-label="切换名片箔面" aria-describedby="material">
+      <div class="business scene"><button type="button" class="pass foil front" aria-expanded="false" aria-controls="directory" aria-label="翻转 Mio 名片，查看经历目录" aria-describedby="material">
         <svg class="plate" aria-hidden="true" viewBox="0 0 720 400" fill="currentColor">
           <g fill="none" stroke="currentColor" stroke-width="1.2">
             <path d="M29 42V29H42M678 29h13v13M691 358v13h-13M42 371H29v-13"/>
@@ -308,9 +399,17 @@ footer .mail{font:14px var(--mono)}
           <path id="bars" transform="translate(566 316)"/>
         </svg>
       </button>
+      <nav class="back directory" id="directory" aria-label="经历目录" inert>
+        <div class="reverse-title"><strong>Mio <small> / INDEX</small></strong><button type="button" class="return"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>翻回正面</button></div>
+        <a href="#fieldquantum"><small>01</small>FieldQuantum<span>GPU 调度</span></a>
+        <a href="#transwarp"><small>02</small>星环科技<span>金融智能体</span></a>
+        <a href="#t2av"><small>03</small>T2AV-Compass<span>ICML 2026</span></a>
+      </nav>
+      </div>
       <figcaption>
         <span id="material" aria-live="polite">01 / 03　交叉光栅</span>
-        <span class="switch" aria-hidden="true">切换箔面 <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h13l-3-3M17 14H4l3 3"/></svg></span>
+        <button type="button" class="index-trigger" aria-controls="directory" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3M16 5h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3M12 3v18M2 12h6m-3-3 3 3-3 3"/></svg><span>翻面</span></button>
+        <button type="button" class="switch">切换箔面 <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h13l-3-3M17 14H4l3 3"/></svg></button>
       </figcaption>
     </figure>
   </section>
@@ -318,11 +417,11 @@ footer .mail{font:14px var(--mono)}
   <section class="panel" id="experience" aria-labelledby="work-title">
     <div class="heading">
       <h2 id="work-title">实习经历 <i lang="en">Experience</i></h2>
-      <button type="button" class="toggle-all link" aria-controls="fieldquantum transwarp" hidden>展开全部</button>
+      <button type="button" class="toggle-all link" aria-controls="fieldquantum transwarp" hidden>全部翻面</button>
     </div>
     <div class="deck">
-    <details id="fieldquantum">
-      <summary>
+    <details class="scene" id="fieldquantum">
+      <summary class="front" aria-controls="back-fieldquantum">
         <span class="ticket foil" data-edition="0">
           <span class="gridprint" aria-hidden="true"></span>
           <svg class="etch" viewBox="0 0 320 320" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></svg>
@@ -332,20 +431,27 @@ footer .mail{font:14px var(--mono)}
         </span>
         <span class="legend">
           <span class="dek">从零独立设计、开发并上线 GPU 调度平台，统一管理 <span class="unit"><span class="measure">496</span> 张 GPU</span> 和 <span class="unit"><span class="measure">16</span> 张 DCU</span>，覆盖五个训练资源池。</span>
-          <span class="hint" aria-hidden="true"><span class="closed">展开</span><span class="opened">收起</span><span class="sign closed">+</span><span class="sign opened">−</span></span>
+          <span class="hint" aria-hidden="true"><span>翻面</span><span class="sign"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3M16 5h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3M12 3v18M2 12h6m-3-3 3 3-3 3"/></svg></span></span>
         </span>
       </summary>
-      <div class="more">
+      <div class="more back" id="back-fieldquantum">
+        <div class="reverse-title">
+          <span class="badge" aria-hidden="true">01</span>
+          <h3>FieldQuantum<small>GPU 调度平台 · <span class="unit">496 张 GPU</span></small></h3>
+          <button type="button" class="return"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>翻回正面</button>
+        </div>
+        <div class="story" tabindex="0" role="region" aria-label="FieldQuantum 详情">
         <p><b>跨集群训练</b>封装 Slurm 和云厂商 API，为腾讯云 TI-ONE、阿里云、京沪 V100 和神威 A100 五个资源池提供统一的预检与提交接口。在 TI-ONE 上用 torchrun 完成双机训练、跨节点求和校验和结果下载。</p>
         <p><b>调度冲突</b>空闲的 GPU 可能在作业启动前被其他任务占用。我在阿里云调度器中按设备标识比对两次采样，仅选择连续空闲的卡。遇到启动冲突时，先确认原节点已释放资源，再让原任务换卡重排。</p>
         <p><b>Agent CLI</b>开发 Python 命令行工具 fqgpu，单批清单最多可提交 5 万条任务。用 SQLite 保存本地批次进度，重试时复用请求 ID。客户端负责轮询和下载，默认只向 Agent 返回一行 JSON 摘要。</p>
         <p><b>回传开销</b>在 3 批各 100 个任务的本地模拟中，每批完整明细约 1.73 万 Token，摘要仅 80–81 Token，回传量减少约 99.5%。</p>
         <p><b>智能运维</b>按单卡利用率识别闲置 GPU，通过飞书通知作业负责人。接入 Qwen 处理多轮查询与订阅请求，服务端核验权限，订阅经本人确认后生效。</p>
-        <div class="outgoing"><a class="link" href="https://gpu.fieldquantum.tech/" target="_blank" rel="noopener noreferrer">访问调度平台</a></div>
+        </div>
+        <div class="back-foot"><div class="outgoing"><a class="link" href="https://gpu.fieldquantum.tech/" target="_blank" rel="noopener noreferrer">访问调度平台</a></div><button class="read-next" type="button" hidden>继续阅读 ↓</button></div>
       </div>
     </details>
-    <details id="transwarp">
-      <summary>
+    <details class="scene" id="transwarp">
+      <summary class="front" aria-controls="back-transwarp">
         <span class="ticket foil" data-edition="1">
           <span class="gridprint" aria-hidden="true"></span>
           <svg class="etch" viewBox="0 0 320 320" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></svg>
@@ -355,13 +461,21 @@ footer .mail{font:14px var(--mono)}
         </span>
         <span class="legend">
           <span class="dek">开发金融异常调查系统，编排多个智能体并行取证，供风控人员复核。为长任务实现检查点恢复，并追踪工具调用。</span>
-          <span class="hint" aria-hidden="true"><span class="closed">展开</span><span class="opened">收起</span><span class="sign closed">+</span><span class="sign opened">−</span></span>
+          <span class="hint" aria-hidden="true"><span>翻面</span><span class="sign"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3M16 5h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3M12 3v18M2 12h6m-3-3 3 3-3 3"/></svg></span></span>
         </span>
       </summary>
-      <div class="more">
+      <div class="more back" id="back-transwarp">
+        <div class="reverse-title">
+          <span class="badge" aria-hidden="true">02</span>
+          <h3>星环科技<small>FinAgents-RCA · 金融多智能体平台研发</small></h3>
+          <button type="button" class="return"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>翻回正面</button>
+        </div>
+        <div class="story" tabindex="0" role="region" aria-label="星环科技 详情">
         <p><b>工作流编排</b>用 LangGraph 编排财务分析、新闻调查与异常对账。各智能体通过 Redis 共享中间状态，任务、证据和检查点写入 PostgreSQL，中断后可从检查点继续执行。</p>
         <p><b>工具调用</b>通过 MCP 接入财务查询、新闻检索和规则引擎，用 Pydantic 校验参数与中间结果。结合 Langfuse 和 OpenTelemetry 追踪调用链，分析工具调用准确率、P95 延迟及 Token 成本。</p>
         <p><b>行情服务</b>将行情快照异步批量写入 MySQL，缓存行情页与资产总览的高频查询。缓存命中时接口在毫秒级响应，外部行情源异常时返回最近一次有效快照。</p>
+        </div>
+        <div class="back-foot"><button class="read-next" type="button" hidden>继续阅读 ↓</button></div>
       </div>
     </details>
     </div>
@@ -369,8 +483,8 @@ footer .mail{font:14px var(--mono)}
 
   <section class="panel" id="research" aria-labelledby="research-title">
     <div class="heading"><h2 id="research-title">科研成果 <i lang="en">Research</i></h2></div>
-    <details id="t2av">
-      <summary>
+    <details class="scene" id="t2av">
+      <summary class="front" aria-controls="back-t2av">
         <span class="ticket foil" data-edition="2">
           <span class="gridprint" aria-hidden="true"></span>
           <svg class="etch" viewBox="0 0 320 320" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></svg>
@@ -380,13 +494,20 @@ footer .mail{font:14px var(--mono)}
         </span>
         <span class="legend">
           <span class="dek">视频里杯子落地时，碎裂声能否恰好响起？我们用 <span class="measure">500</span> 条复杂指令，评测了 <span class="measure">11</span> 个文生音视频模型的音画同步、声音真实性与指令遵循能力。</span>
-          <span class="hint" aria-hidden="true"><span class="closed">展开</span><span class="opened">收起</span><span class="sign closed">+</span><span class="sign opened">−</span></span>
+          <span class="hint" aria-hidden="true"><span>翻面</span><span class="sign"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3M16 5h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3M12 3v18M2 12h6m-3-3 3 3-3 3"/></svg></span></span>
         </span>
       </summary>
-      <div class="more">
+      <div class="more back" id="back-t2av">
+        <div class="reverse-title">
+          <span class="badge" aria-hidden="true">03</span>
+          <h3>T2AV-Compass<small>ICML 2026 · 共同作者<span class="scope">500 条指令 · 11 个模型</span></small></h3>
+          <button type="button" class="return"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>翻回正面</button>
+        </div>
+        <div class="story" tabindex="0" role="region" aria-label="T2AV-Compass 详情">
         <p><b>评测集构建</b>对社区提示词与视频反向描述做语义去重和聚类采样，再用大模型改写。将主体、动作、环境和声音事件拆成可逐项核验的问题，为每条指令生成评测清单。</p>
         <p><b>自动化评测</b>搭建批量评测流程，结合音视频质量指标与多模态大模型评分，对照清单分析复杂指令下的失败案例，定位细粒度音画同步与声音真实性问题。</p>
-        <div class="outgoing"><a class="link" href="https://arxiv.org/abs/2512.21094" target="_blank" rel="noopener noreferrer">阅读论文</a><a class="link" href="https://nju-link.github.io/T2AV-Compass/" target="_blank" rel="noopener noreferrer">项目主页</a></div>
+        </div>
+        <div class="back-foot"><div class="outgoing"><a class="link" href="https://arxiv.org/abs/2512.21094" target="_blank" rel="noopener noreferrer">阅读论文</a><a class="link" href="https://nju-link.github.io/T2AV-Compass/" target="_blank" rel="noopener noreferrer">项目主页</a></div><button class="read-next" type="button" hidden>继续阅读 ↓</button></div>
       </div>
     </details>
   </section>
@@ -424,12 +545,92 @@ footer .mail{font:14px var(--mono)}
   const find=s=>document.querySelector(s);
   const printButton=find('.print'), copy=find('.copy'), expand=find('.toggle-all');
   const entries=Array.from(document.querySelectorAll('details'));
+  const business=find('.business'), indexButton=find('.index-trigger');
+  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const cards=[business,...entries];
+  const pages=new Map();
+  document.documentElement.classList.add('with-flips');
+  function scrollState(card){
+    const story=card.querySelector('.story');
+    if(!story || !card.classList.contains('turned'))return;
+    const next=card.querySelector('.read-next');
+    const overflow=story.scrollHeight-story.clientHeight;
+    next.hidden=overflow<2;
+    const end=overflow-story.scrollTop<2;
+    story.classList.toggle('has-more',!end);
+    next.textContent=end?'回到开头 ↑':'继续阅读 ↓';
+    story.tabIndex=next.hidden?-1:0;
+  }
+  function updateFace(card,turned){
+    const front=card.querySelector('.front'), back=card.querySelector('.back');
+    const changed=turned!==card.classList.contains('turned');
+    const active=document.activeElement;
+    if(changed && !reduceMotion.matches){
+      card.classList.add('moving');
+      clearTimeout(pages.get(card));
+      pages.set(card,setTimeout(()=>card.classList.remove('moving'),760));
+    }
+    card.classList.toggle('turned',turned);
+    if(card===business){
+      front.setAttribute('aria-expanded',String(turned));
+      indexButton.setAttribute('aria-expanded',String(turned));
+      indexButton.querySelector('span').textContent=turned?'翻回':'翻面';
+    }
+    back.inert=!turned;
+    front.tabIndex=turned?-1:0;
+    if(!turned)front.removeAttribute('aria-hidden');
+    if(changed){
+      if(turned && front.contains(active))back.querySelector('.return').focus({preventScroll:true});
+      if(!turned && (back.contains(active)||active===back))front.focus({preventScroll:true});
+      if(turned){
+        const scroller=card.querySelector('.story');
+        if(scroller)scroller.scrollTop=0;
+        requestAnimationFrame(()=>scrollState(card));
+      }
+    }
+    if(turned)front.setAttribute('aria-hidden','true');
+  }
+  function turn(card,value){
+    if(card!==business)card.open=value;
+    updateFace(card,value);
+  }
+  const flipBusiness=()=>turn(business,!business.classList.contains('turned'));
+  business.querySelector('.pass').addEventListener('click',flipBusiness);
+  indexButton.addEventListener('click',flipBusiness);
+  const observer='ResizeObserver' in window?new ResizeObserver(rows=>{
+    for(const row of rows)scrollState(row.target.closest('.scene'));
+  }):null;
+  for(const card of cards){
+    const back=card.querySelector('.back'),returnButton=back.querySelector('.return');
+    const close=()=>{turn(card,false);card.querySelector('.front').focus({preventScroll:true})};
+    returnButton.addEventListener('click',close);
+    card.addEventListener('keydown',event=>{
+      if(event.key==='Escape' && card.classList.contains('turned')){event.preventDefault();close()}
+    });
+    if(card===business)continue;
+    const story=card.querySelector('.story'),next=card.querySelector('.read-next');
+    observer?.observe(story);
+    story.addEventListener('scroll',()=>scrollState(card),{passive:true});
+    next.addEventListener('click',()=>{
+      const end=story.scrollHeight-story.clientHeight-story.scrollTop<2;
+      story.scrollTo({top:end?0:story.scrollTop+Math.max(45,story.clientHeight-33),
+        behavior:reduceMotion.matches?'instant':'smooth'});
+    });
+    card.querySelector('.front').addEventListener('click',event=>{
+      event.preventDefault();
+      turn(card,!card.open);
+    });
+    card.addEventListener('toggle',()=>updateFace(card,card.open));
+    updateFace(card,card.open);
+  }
+  window.addEventListener('resize',()=>entries.forEach(scrollState));
+
   const jobs=entries.filter(d=>d.closest('#experience'));
   [printButton,copy,expand].forEach(b=>b.hidden=false);
   function sync(){
     const all=jobs.every(d=>d.open);
-    expand.textContent=all?'收起全部':'展开全部';
-    expand.setAttribute('aria-label',all?'收起全部实习经历':'展开全部实习经历');
+    expand.textContent=all?'全部翻回':'全部翻面';
+    expand.setAttribute('aria-label',all?'全部翻回实习卡正面':'翻面查看全部实习经历');
   }
   jobs.forEach(item=>item.addEventListener('toggle',sync));
   expand.addEventListener('click',()=>{
@@ -468,6 +669,7 @@ footer .mail{font:14px var(--mono)}
     const target=document.getElementById(location.hash.slice(1));
     if(target instanceof HTMLDetailsElement){
       target.open=true;
+      updateFace(target,true);
       target.scrollIntoView({block:'start'});
     }
     document.querySelectorAll('.nav a').forEach(a=>{
@@ -476,6 +678,14 @@ footer .mail{font:14px var(--mono)}
       if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
     });
   }
+  document.querySelectorAll('.directory a').forEach(link=>link.addEventListener('click',()=>{
+    const id=link.hash.slice(1);
+    const dest=document.getElementById(id);
+    dest.open=true;
+    updateFace(dest,true);
+    dest.querySelector('.return').focus({preventScroll:true});
+    if(location.hash===link.hash)anchor();
+  }));
   window.addEventListener('hashchange',anchor);
   anchor();
 })();
@@ -811,7 +1021,15 @@ footer .mail{font:14px var(--mono)}
   function invalidate(){if(!frame)frame=requestAnimationFrame(paint)}
   function measure(){
     const scale=Math.min(2,window.devicePixelRatio||1);
-    for(const s of surfaces)s.box=s.el.getBoundingClientRect();
+    // Measure the stationary holder, never the projected width of a rotating face.
+    for(const s of surfaces){
+      const holder=s.el.closest('.scene');
+      if(!holder){s.box=s.el.getBoundingClientRect();continue}
+      const rect=holder.getBoundingClientRect();
+      const pad=s.el===pass?0:parseFloat(getComputedStyle(s.el.closest('summary')).paddingLeft)+1;
+      const top=rect.top+pad;
+      s.box={top,left:rect.left+pad,width:s.el.offsetWidth,height:s.el.offsetHeight,bottom:top+s.el.offsetHeight};
+    }
     let maxWidth=1,maxHeight=1;
     for(const {canvas,box} of surfaces){
       const ratio=Math.min(scale,1152/Math.max(1,box.width));
@@ -847,14 +1065,6 @@ footer .mail{font:14px var(--mono)}
     }
   }
   function resize(){dirty=true;invalidate()}
-  // A fragment link should still align the heading when details uses display:contents.
-  function alignEntry(){
-    const item=document.getElementById(location.hash.slice(1));
-    if(item instanceof HTMLDetailsElement && !item.getClientRects().length)
-      item.querySelector('summary').scrollIntoView({block:'start'});
-  }
-  window.addEventListener('hashchange',alignEntry);
-  if(location.hash)requestAnimationFrame(alignEntry);
   function init(){
     try{webgl=setup()}catch(e){webgl=false;console.warn('Silver foil:',e.message)}
     for(const s of surfaces)s.previous=null;
@@ -877,9 +1087,13 @@ footer .mail{font:14px var(--mono)}
     control.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')press()});
     control.addEventListener('blur',release);
   }
-  document.querySelectorAll('details').forEach(item=>item.addEventListener('toggle',resize));
-  pass.addEventListener('click',()=>{mode=(mode+1)%3;engrave();invalidate()});
-  document.querySelector('.switch').addEventListener('click',()=>pass.click());
+  document.querySelectorAll('.scene').forEach(card=>card.addEventListener('transitionend',e=>{
+    if(e.propertyName==='transform' && e.target.classList.contains('front'))resize();
+  }));
+  document.querySelector('.switch').addEventListener('click',()=>{
+    mode=(mode+1)%3;engrave();invalidate();
+    if(pass.parentElement.classList.contains('turned'))pass.parentElement.querySelector('.return').click();
+  });
   for(const event of ['pointerup','pointercancel','keyup','blur'])window.addEventListener(event,release);
   document.addEventListener('pointermove',pointer,{passive:true});
   document.addEventListener('pointerdown',pointer,{passive:true});
