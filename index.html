@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>Mio · AI Agent 与算力基础设施</title>
+<meta name="description" content="Mio，南京大学计算机金融工程双学位实验班，2027 届。个人履历与研究，涵盖 FieldQuantum GPU 调度平台、金融多智能体系统和 T2AV-Compass。">
+<style>
+:root{
+  --ink:#1c1c1c;--paper:#f9f8f6;--graphite:#6b7280;--mauve:#816d70;
+  --line:rgba(28,28,28,.13);--text:rgba(28,28,28,.82);--note:rgba(28,28,28,.65);
+  --song:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --serif:Baskerville,"Times New Roman",Georgia,var(--song);
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  --gap:clamp(64px,8vw,112px);--gutter:clamp(24px,6vw,88px);
+  --ease:cubic-bezier(.16,1,.3,1)
+}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);scroll-padding-top:24px}
+body{font:400 16px/1.7 var(--sans);margin:0;-webkit-font-smoothing:antialiased}
+a,button,summary{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+button{border:0;background:none;font:inherit;border-radius:0;padding:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+::selection{color:var(--paper);background:var(--mauve)}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0}
+h1,h2,h3,.company{font-family:var(--serif);font-weight:400;line-height:1.15;letter-spacing:-.02em}
+p,dd{color:var(--text);text-wrap:pretty;line-break:strict}
+.serif,time,.measure{font-family:var(--serif);font-variant-numeric:lining-nums}
+a,button,.measure{white-space:nowrap}
+.wrap{max-width:1200px;margin-inline:auto;width:calc(100% - var(--gutter)*2)}
+.skip{position:absolute;top:-100px;left:12px;background:var(--paper);padding:10px;z-index:2}
+.skip:focus{top:12px}
+.link{position:relative;display:inline-block;line-height:1.45}
+.link:after{position:absolute;content:"";left:0;bottom:-3px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+@media(hover:hover){
+  .link:hover:after{transform:scaleX(1);transform-origin:left}
+  details:hover{border-color:rgba(28,28,28,.4)}
+  .print:hover{background:transparent;color:var(--ink)}
+  summary:hover .hint{color:var(--ink)}
+}
+header,.nav,.actions,.heading,.contact,.identity,footer .wrap,.outgoing{display:flex;align-items:center}
+header{justify-content:space-between;padding-block:26px;border-bottom:1px solid var(--ink)}
+.wordmark{font:400 31px/1 var(--serif);letter-spacing:-.04em}
+.wordmark i{font-weight:400}
+.nav{gap:clamp(24px,3.2vw,48px);font-size:14px;letter-spacing:.09em}
+.nav .current{color:var(--mauve)}
+.print{padding:14px 25px 14px 27px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:13px;letter-spacing:.14em;line-height:1.25;transition:background .2s,color .2s}
+.print:focus-visible{outline-color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;column-gap:6%;align-items:center;padding-block:clamp(80px,8vw,112px) clamp(100px,10vw,144px)}
+.kicker{display:flex;align-items:center;font:500 12px/1.4 var(--sans);color:var(--note);letter-spacing:.18em;text-transform:uppercase;gap:12px}
+.kicker:before{content:"";width:24px;height:1px;background:var(--ink)}
+h1{font:400 clamp(102px,10.1vw,144px)/1.08 var(--serif);letter-spacing:-.045em;margin:25px 0 15px -.045em}
+.subtitle{font:italic 400 clamp(30px,3.15vw,46px)/1.15 var(--serif);letter-spacing:-.036em;color:var(--ink)}
+.intro{max-width:30em;align-self:center;padding-top:32px}
+.intro p{text-wrap:balance;line-height:2.05;font-size:16px;letter-spacing:.018em}
+.contact{gap:22px;margin-top:29px;flex-wrap:wrap;position:relative}
+.email{font:400 23px/1.45 var(--serif);letter-spacing:-.018em;border-bottom:1px solid currentColor}
+.copy{color:var(--note);font-size:13px;letter-spacing:.09em;min-height:40px}
+#feedback{position:absolute;top:calc(100% + 5px);left:0;font-size:13px;color:var(--note)}
+.panel{margin-bottom:var(--gap)}
+.heading{justify-content:space-between;margin-bottom:29px;gap:14px}
+h2{font-size:clamp(32px,3.05vw,44px);display:flex;align-items:baseline;gap:20px}
+h2 i{color:var(--note);font:italic 400 .63em/1 var(--serif);letter-spacing:-.02em}
+.toggle-all{font-size:13px;letter-spacing:.1em;padding-block:6px}
+details,.bio{border-top:1px solid var(--line);transition:border-color .5s}
+details:last-child,.bio{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:23% minmax(0,1fr) 88px;gap:24px;align-items:start;padding:35px 0 37px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::marker{content:""}
+.period{display:flex;align-items:center;gap:12px;padding-top:8px;font:400 18px/1.4 var(--serif);color:var(--note);white-space:nowrap;font-variant-numeric:lining-nums}
+.period .now{font:400 14px/1.6 var(--song)}
+.period span:first-of-type{width:23px;height:1px;background:currentColor}
+.identity{column-gap:20px;row-gap:5px;align-items:baseline;flex-wrap:wrap}
+h3,.company{font-size:clamp(29px,2.7vw,38px)}
+.role{font-size:14px;letter-spacing:.035em;color:var(--note)}
+.dek{display:block;text-wrap:balance;color:var(--text);margin-top:13px;max-width:35em;line-height:1.95;font-size:16px}
+.unit{white-space:nowrap}.measure{color:var(--ink);font-size:1.23em;line-height:1;white-space:nowrap}
+.hint{display:flex;align-items:center;justify-content:flex-end;gap:14px;font-size:13px;color:var(--note);letter-spacing:.07em;margin-top:9px;transition:color .25s}
+.hint .sign{font:400 22px/1 var(--serif);color:var(--ink)}
+details[open] .closed,details:not([open]) .opened{display:none}
+details[open] .hint{color:var(--mauve)}
+details[open] summary{padding-bottom:23px}
+.more{margin-left:calc(23% + 24px);padding:0 0 44px;max-width:36em}
+.more p{font-size:15px;line-height:1.95;margin-bottom:16px}
+.more b{font-weight:500;color:var(--ink);margin-right:.7em}
+.outgoing{gap:32px;flex-wrap:wrap;padding-top:6px}
+.outgoing .link{font-size:14px;letter-spacing:.04em;border-bottom:1px solid var(--line);padding-bottom:3px}
+.outgoing .link:after{bottom:-1px}
+.outgoing .link:before{content:"↗";font:16px var(--serif);float:right;margin-left:10px}
+.bio{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-block:39px 48px}
+.bio h3{margin:18px 0 12px;font-size:29px}
+.bio p{font-size:15px;line-height:1.95}
+.bio .awards{margin-top:12px;color:var(--note);font-size:14px}
+.bio dl{margin-top:20px}
+.bio dl div{display:grid;grid-template-columns:108px 1fr;gap:10px;margin-top:10px;font-size:14px;line-height:1.75}
+.bio dt{font-weight:500}.bio dd{color:var(--note)}
+footer{background:var(--ink);color:var(--paper)}
+footer .wrap{justify-content:space-between;gap:24px;padding-block:52px}
+footer small{font:400 16px var(--serif)}
+footer a{font-size:14px;letter-spacing:.06em}
+footer .mail{font:400 22px var(--serif);letter-spacing:-.01em}
+[hidden]{display:none!important}
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr 1fr;column-gap:5%}
+  .intro{padding-top:12px}
+  summary{grid-template-columns:21% minmax(0,1fr) 68px;gap:16px}
+  .more{margin-left:calc(21% + 16px);margin-right:48px}
+  .period{font-size:16px;gap:7px}
+  .bio{gap:35px}.bio dl div{display:block}
+}
+@media(max-width:800px){
+  :root{--gutter:32px;--gap:80px}
+  .nav{gap:24px}.wordmark{font-size:28px}.print{padding:12px 17px}
+  .hero{grid-template-columns:1fr;gap:33px;padding-block:66px 86px}
+  .intro{max-width:34em;padding-top:0}.intro p{line-height:1.9}
+  h1{font-size:100px;margin-block:24px 12px}.subtitle{font-size:37px}
+  .contact{margin-top:13px}
+  summary{grid-template-columns:minmax(0,1fr) auto;gap:14px;padding-block:30px 34px}
+  .period{grid-column:1;grid-row:1;padding:0;font-size:17px}
+  .hint{grid-column:2;grid-row:1;margin:0}.summary-main{grid-column:1/-1}
+  .identity{gap:5px 18px}.more{margin:0}
+  .bio{grid-template-columns:1fr;gap:32px}
+  .bio dl div{display:grid}
+}
+@media(max-width:600px){
+  :root{--gutter:24px;--gap:72px}
+  header{display:grid;grid-template-columns:1fr auto;row-gap:18px;padding-block:18px 14px}
+  .nav{display:contents}.nav .print{grid-column:2;grid-row:1;justify-self:end}
+  .nav a{grid-row:2;font-size:13px;letter-spacing:.07em;padding:4px 0}
+  .nav a:nth-child(1){grid-column:1;justify-self:start}
+  .nav a:nth-child(2){grid-column:1/-1;justify-self:center}
+  .nav a:nth-child(3){grid-column:2;justify-self:end}
+  .wordmark{justify-self:start;font-size:28px}.print{font-size:12px}
+  .hero{gap:25px;padding-block:54px 71px}
+  h1{font-size:clamp(78px,22vw,106px);margin:18px 0 10px -.03em}
+  .subtitle{font-size:clamp(24px,7.4vw,36px)}
+  .intro p,.dek{font-size:15px;line-height:1.9}.email{font-size:21px}
+  .kicker{font-size:11px;letter-spacing:.15em}.contact{gap:18px 14px}
+  h2{font-size:29px;gap:12px}h2 i{font-size:18px}
+  .heading{margin-bottom:22px}.toggle-all{font-size:12px}
+  .period{font-size:16px}.bio{padding-block:28px 36px}
+  .bio dl div{grid-template-columns:1fr;gap:1px}.bio h3{font-size:26px}
+  .dek{margin-top:11px}.hint{gap:10px}
+  footer .wrap{display:grid;grid-template-columns:1fr auto;gap:14px;padding-block:42px}
+  footer .mail{grid-row:1;grid-column:1/-1;justify-self:start}
+  footer small{font-size:15px}
+}
+@media(max-width:370px){.heading h2 i{display:none}.email{font-size:19px}.contact{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+@page{size:A4;margin:12mm 15mm}
+@media print{
+  :root{--ink:#1c1c1c;--paper:white;--text:var(--ink);--note:#494949;--line:#b6b6b6}
+  html,body{background:white;font-size:10.5pt;line-height:1.5}
+  .wrap{width:100%;max-width:none}
+  header,.skip,.hint,.toggle-all,.copy,#feedback,footer,.outgoing,.intro p,.kicker{display:none!important}
+  .hero{display:flex;align-items:center;justify-content:space-between;padding:0 0 8pt;gap:0;border-bottom:1px solid}
+  .hero>div:first-child{display:flex;align-items:baseline;gap:13pt}
+  h1{font-size:25pt;letter-spacing:.02em;margin:0}
+  .subtitle{font-size:15pt}
+  .intro,.contact,.email{margin:0;padding:0;border:0;font-size:12pt}
+  .panel{margin:12pt 0 0}
+  .heading{margin:0 0 4pt}h2{font-size:15pt;gap:9pt}h2 i{font-size:11pt}
+  details,details:last-child,.bio{border-bottom:none}
+  details::details-content{display:block;content-visibility:visible}
+  details,summary,.bio{break-inside:avoid}
+  summary,details[open] summary{display:block;position:relative;padding:5pt 0 0}
+  .period{position:absolute;right:0;top:1pt;font-size:10.5pt;gap:5pt}
+  .period .now{font-size:9.5pt}.period span:first-of-type{width:12pt;background:transparent;border-top:.6pt solid}
+  .identity{gap:9pt;line-height:1.3}h3,.company{font-size:13.5pt}.role{font-size:9.8pt;letter-spacing:0}
+  .more{max-width:none;margin:0;padding:0 0 4pt}
+  .more p,.dek,.bio p,.bio .awards{font-size:10pt;line-height:1.49;margin:3pt 0 0;max-width:none}
+  .measure{font-size:10.8pt}.dek{text-wrap:pretty}
+  .bio{display:block;padding:4pt 0 0}
+  .screen{display:none} .bio time:first-of-type{margin-left:8pt} #transwarp .dek{display:none}
+  .bio h3{display:inline;font-size:12pt;margin:0 8pt 0 0}
+  .bio p{display:inline}
+  .bio .awards{display:block}
+  .bio dl{margin:6pt 0 0}
+  .bio dl div{display:grid;grid-template-columns:68pt 1fr;gap:3pt;font-size:9.7pt;margin-top:2pt;line-height:1.4}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#experience">跳到实习经历</a>
+<header class="wrap">
+  <a class="wordmark" href="#top" lang="en"><i>Mio</i></a>
+  <nav class="nav" aria-label="页面导航">
+    <a href="#experience" class="link">实习经历</a>
+    <a href="#research" class="link">科研成果</a>
+    <a href="#about" class="link">关于我</a>
+    <button type="button" class="print" hidden>打印简历</button>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="name">
+    <div>
+      <div class="kicker" lang="en">Nanjing, China &nbsp;/&nbsp; Class of 2027</div>
+      <h1 id="name" lang="en">Mio</h1>
+      <p class="subtitle" lang="en">AI Agents &amp; Infrastructure</p>
+    </div>
+    <div class="intro">
+      <p>我在南京大学攻读计算机金融工程双学位，专注于智能体工具与算力调度。在 FieldQuantum，我为科研人员和 AI Agent 独立搭建并上线了 GPU 调度平台。</p>
+      <div class="contact">
+        <a class="email" href="mailto:3321788767@qq.com">3321788767@qq.com</a>
+        <button type="button" class="copy link" hidden>复制邮箱</button>
+        <span id="feedback" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="experience" aria-labelledby="work-title">
+    <div class="heading">
+      <h2 id="work-title">实习经历 <i lang="en">Experience</i></h2>
+      <button type="button" class="toggle-all link" aria-controls="fieldquantum transwarp" hidden>展开全部</button>
+    </div>
+    <details id="fieldquantum">
+      <summary>
+        <span class="period"><time datetime="2026-10">2026.10</time><span aria-label="至"></span><span class="now">至今</span></span>
+        <span class="summary-main">
+          <span class="identity"><span role="heading" aria-level="3" class="company" lang="en">FieldQuantum</span><span class="role">GPU 调度平台研发</span></span>
+          <span class="dek">从零搭建 GPU 调度平台，独立负责需求分析、架构设计、全栈开发与生产部署。统一管理 <span class="unit"><span class="measure">496</span> 张 GPU</span> 和 <span class="unit"><span class="measure">16</span> 张 DCU</span>，覆盖五个训练资源池。</span>
+        </span>
+        <span class="hint" aria-hidden="true"><span class="closed">展开</span><span class="opened">收起</span><span class="sign closed">+</span><span class="sign opened">−</span></span>
+      </summary>
+      <div class="more">
+        <p><b>跨集群训练</b>封装 Slurm 和云厂商 API，为腾讯云 TI-ONE、阿里云、京沪 V100 和神威 A100 五个资源池提供统一的预检与提交接口。在 TI-ONE 上用 torchrun 完成双机训练、跨节点求和校验和结果下载。</p>
+        <p><b>调度冲突</b>空闲的 GPU 可能在作业启动前被其他任务占用。我在阿里云调度器中按设备标识比对两次采样，仅选择连续空闲的卡。遇到启动冲突时，先确认原节点已释放资源，再让原任务换卡重排。</p>
+        <p><b>Agent CLI</b>开发 Python 命令行工具 fqgpu，单批清单最多可提交 5 万条任务。用 SQLite 保存本地批次进度，重试时复用请求 ID。客户端负责轮询和下载，默认只向 Agent 返回一行 JSON 摘要。</p>
+        <p><b>回传开销</b>在 3 批各 100 个任务的本地模拟中，每批完整明细约 1.73 万 Token，摘要仅 80–81 Token，回传量减少约 99.5%。</p>
+        <p><b>智能运维</b>按单卡利用率识别闲置 GPU，通过飞书通知作业负责人。接入 Qwen 处理多轮查询与订阅请求，服务端核验权限，订阅经本人确认后生效。</p>
+        <div class="outgoing"><a class="link" href="https://gpu.fieldquantum.tech/" target="_blank" rel="noopener noreferrer">访问调度平台</a></div>
+      </div>
+    </details>
+    <details id="transwarp">
+      <summary>
+        <span class="period"><time datetime="2026-04">2026.04</time><span aria-label="至"></span><time datetime="2026-06">2026.06</time></span>
+        <span class="summary-main">
+          <span class="identity"><span role="heading" aria-level="3" class="company">星环科技</span><span class="role">FinAgents-RCA 金融多智能体平台研发</span></span>
+          <span class="dek">开发金融异常调查系统，编排多个智能体并行取证，供风控人员复核。为长任务实现检查点恢复，并追踪工具调用。</span>
+        </span>
+        <span class="hint" aria-hidden="true"><span class="closed">展开</span><span class="opened">收起</span><span class="sign closed">+</span><span class="sign opened">−</span></span>
+      </summary>
+      <div class="more">
+        <p><b>工作流编排</b>用 LangGraph 编排财务分析、新闻调查与异常对账。各智能体通过 Redis 共享中间状态，任务、证据和检查点写入 PostgreSQL，中断后可从检查点继续执行。</p>
+        <p><b>工具调用</b>通过 MCP 接入财务查询、新闻检索和规则引擎，用 Pydantic 校验参数与中间结果。结合 Langfuse 和 OpenTelemetry 追踪调用链，分析工具调用准确率、P95 延迟及 Token 成本。</p>
+        <p><b>行情服务</b>将行情快照异步批量写入 MySQL，缓存行情页与资产总览的高频查询。缓存命中时接口在毫秒级响应，外部行情源异常时返回最近一次有效快照。</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel" id="research" aria-labelledby="research-title">
+    <div class="heading"><h2 id="research-title">科研成果 <i lang="en">Research</i></h2></div>
+    <details id="t2av">
+      <summary>
+        <span class="period"><time datetime="2025-11">2025.11</time><span aria-label="至"></span><time datetime="2026-07">2026.07</time></span>
+        <span class="summary-main">
+          <span class="identity"><span role="heading" aria-level="3" class="company" lang="en">T2AV-Compass</span><span class="role">ICML 2026 · 共同作者</span></span>
+          <span class="dek">视频里杯子落地时，碎裂声能否恰好响起？我们用 <span class="measure">500</span> 条复杂指令，评测了 <span class="measure">11</span> 个文生音视频模型的音画同步、声音真实性与指令遵循能力。</span>
+        </span>
+        <span class="hint" aria-hidden="true"><span class="closed">展开</span><span class="opened">收起</span><span class="sign closed">+</span><span class="sign opened">−</span></span>
+      </summary>
+      <div class="more">
+        <p><b>评测集构建</b>对社区提示词与视频反向描述做语义去重和聚类采样，再用大模型改写。将主体、动作、环境和声音事件拆成可逐项核验的问题，为每条指令生成评测清单。</p>
+        <p><b>自动化评测</b>搭建批量评测流程，结合音视频质量指标与多模态大模型评分，对照清单分析复杂指令下的失败案例，定位细粒度音画同步与声音真实性问题。</p>
+        <div class="outgoing"><a class="link" href="https://arxiv.org/abs/2512.21094" target="_blank" rel="noopener noreferrer">阅读论文</a><a class="link" href="https://nju-link.github.io/T2AV-Compass/" target="_blank" rel="noopener noreferrer">项目主页</a></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel" id="about" aria-labelledby="about-title">
+    <div class="heading"><h2 id="about-title">关于我 <i lang="en">About</i></h2></div>
+    <div class="bio">
+      <div>
+        <div class="kicker" lang="en">Education</div>
+        <h3>南京大学</h3>
+        <p>工程管理学院 · 计算机金融工程双学位实验班<br class="screen">
+        <time datetime="2023-09">2023.09</time> — <time datetime="2027-06">2027.06</time>　GPA 4.17 / 5.0</p>
+        <p class="awards">人民奖学金三等奖、科技创新奖、全国大学生数学建模竞赛江苏赛区三等奖</p>
+      </div>
+      <div>
+        <div class="kicker" lang="en">Skills</div>
+        <dl>
+          <div><dt>智能体开发</dt><dd>LangGraph、MCP、Function Calling、结构化输出、上下文管理与人工审批</dd></div>
+          <div><dt>后端开发</dt><dd>Python、asyncio、FastAPI、Tornado、TypeScript、Next.js、PostgreSQL、MySQL、Redis</dd></div>
+          <div><dt>AI 基础设施</dt><dd>PyTorch、torchrun、Slurm、Docker、Grafana</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <small lang="en">Mio · Nanjing</small>
+    <a class="mail" href="mailto:3321788767@qq.com">3321788767@qq.com</a>
+    <a class="link" href="#top">回到页首 ↑</a>
+  </div>
+</footer>
+<script>
+(()=>{
+  const find=s=>document.querySelector(s);
+  const printButton=find('.print'), copy=find('.copy'), expand=find('.toggle-all');
+  const entries=Array.from(document.querySelectorAll('details'));
+  const jobs=entries.filter(d=>d.closest('#experience'));
+  [printButton,copy,expand].forEach(b=>b.hidden=false);
+  function sync(){
+    const all=jobs.every(d=>d.open);
+    expand.textContent=all?'收起全部':'展开全部';
+    expand.setAttribute('aria-label',all?'收起全部实习经历':'展开全部实习经历');
+  }
+  jobs.forEach(item=>item.addEventListener('toggle',sync));
+  expand.addEventListener('click',()=>{
+    const next=!jobs.every(d=>d.open);
+    jobs.forEach(d=>d.open=next);
+    sync();
+  });
+  sync();
+  let printState;
+  window.addEventListener('beforeprint',()=>{
+    if(!printState) printState=entries.map(d=>d.open);
+    entries.forEach(d=>d.open=true);
+  });
+  window.addEventListener('afterprint',()=>{
+    if(printState) entries.forEach((d,i)=>d.open=printState[i]);
+    printState=null;
+    sync();
+  });
+  printButton.addEventListener('click',()=>window.print());
+  let timer;
+  copy.addEventListener('click',async()=>{
+    const email=find('.email'), status=find('#feedback');
+    let success=false;
+    try{await navigator.clipboard.writeText(email.textContent);success=true}catch{
+      const selection=window.getSelection(), range=document.createRange();
+      range.selectNodeContents(email);
+      selection.removeAllRanges();selection.addRange(range);
+      try{success=document.execCommand('copy')}catch{}
+      if(success) selection.removeAllRanges();
+    }
+    status.textContent=success?'邮箱已复制':'邮箱已选中，请使用系统复制功能';
+    clearTimeout(timer);
+    timer=setTimeout(()=>status.textContent='',3500);
+  });
+  function anchor(){
+    const target=document.getElementById(location.hash.slice(1));
+    if(target instanceof HTMLDetailsElement){
+      target.open=true;
+      target.scrollIntoView({block:'start'});
+    }
+    document.querySelectorAll('.nav a').forEach(a=>{
+      const active=!!target && a.hash==='#'+(target.closest('section')?.id||target.id);
+      a.classList.toggle('current',active);
+      if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('hashchange',anchor);
+  anchor();
+})();
+</script>
+</body>
+</html>
